@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Enhancer — Free Online | ToolNest</title>
+<meta name="description" content="Enhance any photo in one click: fix dull colours, flat contrast and soft details with real on-device image processing — plus manual brightness, contrast, saturation and sharpness controls.">
+<meta name="keywords" content="image enhancer, enhance photo online, photo enhancer free, improve image quality, sharpen image online">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/image-enhancer/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Image Enhancer — Free Online | ToolNest">
+<meta property="og:description" content="Enhance any photo in one click: fix dull colours, flat contrast and soft details with real on-device image processing — plus manual brightness, contrast, saturation and sharpness controls.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image Enhancer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/image-enhancer/","description":"Enhance any photo in one click: fix dull colours, flat contrast and soft details with real on-device image processing — plus manual brightness, contrast, saturation and sharpness controls."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this AI enhancement?","acceptedAnswer":{"@type":"Answer","text":"It uses proven image-processing (histogram levels, colour grading and unsharp masking), not a generative AI model — so it never invents faces or details that were not in your photo."}},{"@type":"Question","name":"Will it make a tiny blurry photo HD?","acceptedAnswer":{"@type":"Answer","text":"No tool can honestly do that. It will maximise the quality that is already in the file: better light, colour and perceived sharpness."}},{"@type":"Question","name":"Is my photo uploaded?","acceptedAnswer":{"@type":"Answer","text":"No, all processing happens on your device."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#image">Image Tools</a> &rsaquo; Image Enhancer</nav>
+  <div class="tool-hero">
+    <h1>Image Enhancer</h1>
+    <p>Enhance any photo in one click: fix dull colours, flat contrast and soft details with real on-device image processing — plus manual brightness, contrast, saturation and sharpness controls.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="field">
+    <label for="image-enhancer-file">Photo to enhance</label>
+    <input type="file" class="input" id="image-enhancer-file" accept="image/*">
+  </div>
+  <canvas class="preview hidden" id="image-enhancer-canvas"></canvas>
+  <div class="grid2">
+    <div class="field"><label for="image-enhancer-bright">Brightness <span class="hint" id="image-enhancer-bright-v">100%</span></label><input type="range" id="image-enhancer-bright" min="50" max="160" value="100"></div>
+    <div class="field"><label for="image-enhancer-contrast">Contrast <span class="hint" id="image-enhancer-contrast-v">100%</span></label><input type="range" id="image-enhancer-contrast" min="50" max="170" value="100"></div>
+    <div class="field"><label for="image-enhancer-sat">Colour saturation <span class="hint" id="image-enhancer-sat-v">100%</span></label><input type="range" id="image-enhancer-sat" min="0" max="220" value="100"></div>
+    <div class="field"><label for="image-enhancer-sharp">Sharpness <span class="hint" id="image-enhancer-sharp-v">0%</span></label><input type="range" id="image-enhancer-sharp" min="0" max="100" value="0"></div>
+  </div>
+  <div class="error" id="image-enhancer-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="image-enhancer-auto" type="button" disabled>✨ One-click enhance</button>
+    <button class="btn btn-outline" id="image-enhancer-reset" type="button" disabled>Reset</button>
+    <button class="btn btn-outline" id="image-enhancer-dl" type="button" disabled>Download enhanced photo</button>
+  </div>
+  <p class="note">Enhancement uses real image processing on your device — automatic levels, colour and detail sharpening. It cannot invent detail that was never captured, but it makes dull, flat photos look dramatically better.</p>
+</div>
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Upload the photo you want to improve.</li><li>Click &quot;One-click enhance&quot; for automatic levels, colour and sharpening — or tune the sliders yourself.</li><li>Download the enhanced photo as a high-quality JPG.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>Is this AI enhancement?</summary><p>It uses proven image-processing (histogram levels, colour grading and unsharp masking), not a generative AI model — so it never invents faces or details that were not in your photo.</p></details><details><summary>Will it make a tiny blurry photo HD?</summary><p>No tool can honestly do that. It will maximise the quality that is already in the file: better light, colour and perceived sharpness.</p></details><details><summary>Is my photo uploaded?</summary><p>No, all processing happens on your device.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/app-icon-resizer/" data-cat="image" data-search="app icon resizer generate every common app icon size from one image — 16, 32, 48, 180, 192 and 512 px — with instant preview and one-click png downloads. app icon resizer icon generator favicon sizes pwa icon apple touch icon generator"><span class="fav-btn" data-slug="app-icon-resizer" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>App Icon Resizer</b><small>Generate every common app icon size from one image — 16, 32, 48, 180, 192 and 512 px — with …</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/background-remover/" data-cat="image" data-search="background remover remove the background from any photo with real on-device ai and download a transparent png. free, private and unlimited — no sign-up needed. background remover remove image background transparent png maker"><span class="fav-btn" data-slug="background-remover" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Background Remover</b><small>Remove the background from any photo with real on-device AI and download a transparent PNG. …</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/before-after-slider-maker/" data-cat="image" data-search="before/after slider maker upload two photos and get a standalone before/after comparison slider as an html file. before after slider image comparison slider photo compare html before after html"><span class="fav-btn" data-slug="before-after-slider-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Before/After Slider Maker</b><small>Upload two photos and get a standalone before/after comparison slider as an HTML file.</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/business-card-maker/" data-cat="image" data-search="business card maker design a business card front (1050×600): your name, role and contact details, color themes, live preview, and a png download. business card maker business card design business card png visiting card maker card designer"><span class="fav-btn" data-slug="business-card-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Business Card Maker</b><small>Design a business card front (1050×600): your name, role and contact details, color themes, …</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/certificate-maker/" data-cat="image" data-search="certificate maker design printable certificates: recipient name, course title, date and signature line, live preview, and a high-res png download. certificate maker certificate generator certificate png award certificate maker printable certificate"><span class="fav-btn" data-slug="certificate-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Certificate Maker</b><small>Design printable certificates: recipient name, course title, date and signature line, live p…</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/cnic-photo-maker/" data-cat="image" data-search="cnic photo maker create a nadra-style cnic photo (2×2 inch, white background, 300 dpi) from any picture. drag and zoom to frame your face, then download a print-ready photo or a 4×6 sheet of 6 copies. cnic photo maker nadra photo size cnic photo editor 2x2 photo maker pakistan"><span class="fav-btn" data-slug="cnic-photo-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>CNIC Photo Maker</b><small>Create a NADRA-style CNIC photo (2×2 inch, white background, 300 DPI) from any picture. Drag…</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var SLUG = 'image-enhancer';
+  var ERR = SLUG + '-error';
+  var MAXDIM = 1800;
+  var base = null; // offscreen canvas with the original (resized) image
+  var canvas = TN.el(SLUG + '-canvas');
+  function val(id) { var e = TN.el(SLUG + '-' + id); return e ? parseInt(e.value, 10) : 100; }
+  function label(id, v) { var e = TN.el(SLUG + '-' + id + '-v'); if (e) e.textContent = v + '%'; }
+  function render() {
+    if (!base || !canvas) return;
+    var b = val('bright'), c = val('contrast'), s = val('sat'), sh = val('sharp');
+    label('bright', b); label('contrast', c); label('sat', s); label('sharp', sh);
+    canvas.width = base.width; canvas.height = base.height;
+    var ctx = canvas.getContext('2d');
+    ctx.filter = 'brightness(' + b + '%) contrast(' + c + '%) saturate(' + s + '%)';
+    ctx.drawImage(base, 0, 0);
+    ctx.filter = 'none';
+    if (sh > 0) sharpen(ctx, sh / 100);
+  }
+  function sharpen(ctx, amount) {
+    var w = canvas.width, h = canvas.height;
+    if (w < 3 || h < 3) return;
+    var src;
+    try { src = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+    // blurred copy via a small downscale/upscale round-trip
+    var tmp = document.createElement('canvas');
+    var bw = Math.max(1, Math.round(w / 3)), bh = Math.max(1, Math.round(h / 3));
+    tmp.width = bw; tmp.height = bh;
+    var tctx = tmp.getContext('2d');
+    tctx.drawImage(canvas, 0, 0, bw, bh);
+    var blurC = document.createElement('canvas');
+    blurC.width = w; blurC.height = h;
+    var bctx = blurC.getContext('2d');
+    bctx.imageSmoothingEnabled = true;
+    bctx.drawImage(tmp, 0, 0, w, h);
+    var blurred = bctx.getImageData(0, 0, w, h);
+    var d = src.data, bd = blurred.data;
+    for (var i = 0; i < d.length; i += 4) {
+      for (var k = 0; k < 3; k++) {
+        var v = d[i + k] + amount * (d[i + k] - bd[i + k]);
+        d[i + k] = v < 0 ? 0 : v > 255 ? 255 : v;
+      }
+    }
+    ctx.putImageData(src, 0, 0);
+  }
+  function autoLevels() {
+    // stretch histogram of the base image, bake into base
+    var ctx = base.getContext('2d');
+    var w = base.width, h = base.height;
+    var img;
+    try { img = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+    var d = img.data, min = 255, max = 0;
+    for (var i = 0; i < d.length; i += 16) {
+      var lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      if (lum < min) min = lum;
+      if (lum > max) max = lum;
+    }
+    if (max - min < 8) return;
+    var scale = 255 / (max - min);
+    for (var j = 0; j < d.length; j += 4) {
+      for (var k = 0; k < 3; k++) {
+        var v = (d[j + k] - min) * scale;
+        d[j + k] = v < 0 ? 0 : v > 255 ? 255 : v;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  function setEnabled(on) {
+    ['auto', 'reset', 'dl'].forEach(function (k) { var b = TN.el(SLUG + '-' + k); if (b) b.disabled = !on; });
+  }
+  TN.on(SLUG + '-file', 'change', function () {
+    var f = TN.el(SLUG + '-file').files && TN.el(SLUG + '-file').files[0];
+    if (!f) return;
+    TN.clearErr(ERR);
+    TN.readAsDataURL(f).then(function (u) { return TN.loadImage(u); }).then(function (im) {
+      var s = Math.min(1, MAXDIM / Math.max(im.naturalWidth, im.naturalHeight));
+      base = document.createElement('canvas');
+      base.width = Math.max(1, Math.round(im.naturalWidth * s));
+      base.height = Math.max(1, Math.round(im.naturalHeight * s));
+      base.getContext('2d').drawImage(im, 0, 0, base.width, base.height);
+      TN.show(canvas);
+      setEnabled(true);
+      render();
+    }).catch(function () { TN.setErr(ERR, 'Could not load that image. Please try a JPG or PNG.'); });
+  });
+  ['bright', 'contrast', 'sat', 'sharp'].forEach(function (k) { TN.on(SLUG + '-' + k, 'input', render); });
+  TN.on(SLUG + '-auto', 'click', function () {
+    if (!base) return;
+    autoLevels();
+    var set = function (id, v) { var e = TN.el(SLUG + '-' + id); if (e) e.value = String(v); };
+    set('bright', 103); set('contrast', 112); set('sat', 118); set('sharp', 45);
+    render();
+  });
+  TN.on(SLUG + '-reset', 'click', function () {
+    ['bright', 'contrast', 'sat'].forEach(function (id) { var e = TN.el(SLUG + '-' + id); if (e) e.value = '100'; });
+    var sh = TN.el(SLUG + '-sharp'); if (sh) sh.value = '0';
+    // restore original pixels
+    var f = TN.el(SLUG + '-file');
+    if (f && f.files && f.files[0]) {
+      TN.readAsDataURL(f.files[0]).then(function (u) { return TN.loadImage(u); }).then(function (im) {
+        var s = Math.min(1, MAXDIM / Math.max(im.naturalWidth, im.naturalHeight));
+        base.width = Math.max(1, Math.round(im.naturalWidth * s));
+        base.height = Math.max(1, Math.round(im.naturalHeight * s));
+        base.getContext('2d').drawImage(im, 0, 0, base.width, base.height);
+        render();
+      });
+    } else render();
+  });
+  TN.on(SLUG + '-dl', 'click', function () {
+    if (!base || !canvas) return;
+    canvas.toBlob(function (b) { if (b) TN.download(b, 'enhanced-photo.jpg'); }, 'image/jpeg', 0.92);
+  });
+})();
+</script>
+</body>
+</html>

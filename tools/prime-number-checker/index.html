@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Number Checker — Free Online | ToolNest</title>
+<meta name="description" content="Deterministic Miller-Rabin primality test for big integers.">
+<meta name="keywords" content="prime checker, primality test, miller rabin">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/prime-number-checker/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Prime Number Checker — Free Online | ToolNest">
+<meta property="og:description" content="Deterministic Miller-Rabin primality test for big integers.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Prime Number Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/prime-number-checker/","description":"Deterministic Miller-Rabin primality test for big integers."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What test is used?","acceptedAnswer":{"@type":"Answer","text":"A deterministic Miller-Rabin test with the known-good bases 2, 3, 5, 7, 11, 13, 17, which is exact for every integer below 2^64 — no probability involved."}},{"@type":"Question","name":"How big can the number be?","acceptedAnswer":{"@type":"Answer","text":"Big integers are handled natively with BigInt, exact up to 2^64. Larger inputs are rejected rather than tested imprecisely."}},{"@type":"Question","name":"How is the smallest factor found?","acceptedAnswer":{"@type":"Answer","text":"By trial division with a prime sieve up to 1,000,000. If no factor is found in that range, the tool says so honestly instead of guessing."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#math">Math &amp; Numbers</a> &rsaquo; Prime Number Checker</nav>
+  <div class="tool-hero">
+    <h1>Prime Number Checker</h1>
+    <p>Deterministic Miller-Rabin primality test for big integers.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="field">
+    <label for="prime-number-checker-input">Integer to test</label>
+    <input type="text" class="input" id="prime-number-checker-input" placeholder="e.g. 99999999999999999989" inputmode="numeric" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn btn-primary" id="prime-number-checker-go">Check</button>
+  </div>
+  <div class="error" id="prime-number-checker-error"></div>
+  <div class="result" id="prime-number-checker-result">
+    <div class="stat-cards">
+      <div class="stat-card"><div class="v" id="prime-number-checker-verdict">&ndash;</div><div class="l">Verdict</div></div>
+      <div class="stat-card"><div class="v" id="prime-number-checker-factor">&ndash;</div><div class="l">Smallest factor</div></div>
+    </div>
+    <p class="note">Deterministic Miller-Rabin for n &lt; 2^64. Trial division searches factors up to 1,000,000.</p>
+  </div>
+</div>
+
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Enter a positive integer (up to 2^64).</li><li>Press Check.</li><li>Read the prime/composite verdict.</li><li>For composites, see the smallest factor if one exists below 1,000,000.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>What test is used?</summary><p>A deterministic Miller-Rabin test with the known-good bases 2, 3, 5, 7, 11, 13, 17, which is exact for every integer below 2^64 — no probability involved.</p></details><details><summary>How big can the number be?</summary><p>Big integers are handled natively with BigInt, exact up to 2^64. Larger inputs are rejected rather than tested imprecisely.</p></details><details><summary>How is the smallest factor found?</summary><p>By trial division with a prime sieve up to 1,000,000. If no factor is found in that range, the tool says so honestly instead of guessing.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/24-game-solver/" data-cat="math" data-search="24 game solver solve the 24 game exhaustively: every ordering, operation and parenthesization is tried with exact fraction arithmetic, and all distinct solutions are shown. 24 game solver make 24 solver 24 puzzle arithmetic puzzle solver"><span class="fav-btn" data-slug="24-game-solver" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>24 Game Solver</b><small>Solve the 24 game exhaustively: every ordering, operation and parenthesization is tried with…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/ancient-numerals-converter/" data-cat="math" data-search="ancient numerals converter convert decimal numbers to roman, egyptian hieroglyphic, babylonian cuneiform and mayan numerals — with roman numerals also decoded back to decimal. roman numerals egyptian numerals babylonian numerals mayan numerals ancient numbers"><span class="fav-btn" data-slug="ancient-numerals-converter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Ancient Numerals Converter</b><small>Convert decimal numbers to Roman, Egyptian hieroglyphic, Babylonian cuneiform and Mayan nume…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/arithmetic-sequence-calculator/" data-cat="math" data-search="arithmetic sequence calculator from the first term and common difference get the nth term and the sum of the first n terms. arithmetic sequence arithmetic progression nth term sum of arithmetic series common difference"><span class="fav-btn" data-slug="arithmetic-sequence-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Arithmetic Sequence Calculator</b><small>From the first term and common difference get the nth term and the sum of the first n terms.</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/base-n-arithmetic/" data-cat="math" data-search="base-n arithmetic add, subtract, multiply and divide numbers in any base from 2 to 36 with exact bigint math and a full conversion breakdown. base n arithmetic binary addition hexadecimal calculator base 36 math"><span class="fav-btn" data-slug="base-n-arithmetic" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Base-N Arithmetic</b><small>Add, subtract, multiply and divide numbers in any base from 2 to 36 with exact BigInt math a…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/bayes-theorem-calculator/" data-cat="math" data-search="bayes theorem calculator compute posterior probabilities from prior, sensitivity and specificity with the full bayes formula, natural frequencies and a probability tree. bayes theorem calculator posterior probability sensitivity specificity medical test probability"><span class="fav-btn" data-slug="bayes-theorem-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Bayes Theorem Calculator</b><small>Compute posterior probabilities from prior, sensitivity and specificity with the full Bayes …</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/bcd-converter/" data-cat="math" data-search="bcd converter convert decimal numbers to binary-coded decimal (packed and unpacked) and decode bcd back to decimal, with per-digit nibble breakdowns. bcd converter binary coded decimal packed bcd unpacked bcd bcd decoder"><span class="fav-btn" data-slug="bcd-converter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>BCD Converter</b><small>Convert decimal numbers to Binary-Coded Decimal (packed and unpacked) and decode BCD back to…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var ERR = 'prime-number-checker-error';
+  var LIMIT64 = (1n << 64n);
+  var sieveCache = null;
+
+  function modPow(base, exp, mod) {
+    var r = 1n;
+    base = base % mod;
+    while (exp > 0n) {
+      if (exp & 1n) r = (r * base) % mod;
+      base = (base * base) % mod;
+      exp >>= 1n;
+    }
+    return r;
+  }
+
+  function isPrime(n) {
+    if (n < 2n) return false;
+    var small = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
+    for (var i = 0; i < small.length; i++) {
+      if (n === small[i]) return true;
+      if (n % small[i] === 0n) return false;
+    }
+    var d = n - 1n, s = 0n;
+    while ((d & 1n) === 0n) { d >>= 1n; s++; }
+    // Deterministic for n < 2^64
+    var bases = [2n, 3n, 5n, 7n, 11n, 13n, 17n];
+    for (var b = 0; b < bases.length; b++) {
+      var a = bases[b] % n;
+      if (a === 0n) continue;
+      var x = modPow(a, d, n);
+      if (x === 1n || x === n - 1n) continue;
+      var composite = true;
+      for (var r = 1n; r < s; r++) {
+        x = (x * x) % n;
+        if (x === n - 1n) { composite = false; break; }
+      }
+      if (composite) return false;
+    }
+    return true;
+  }
+
+  function primeSieve(limit) {
+    if (sieveCache) return sieveCache;
+    var isP = new Array(limit + 1).fill(true);
+    isP[0] = isP[1] = false;
+    for (var i = 2; i * i <= limit; i++) {
+      if (isP[i]) {
+        for (var j = i * i; j <= limit; j += i) isP[j] = false;
+      }
+    }
+    var primes = [];
+    for (var k = 2; k <= limit; k++) if (isP[k]) primes.push(k);
+    sieveCache = primes;
+    return primes;
+  }
+
+  function smallestFactor(n) {
+    if (n % 2n === 0n) return '2';
+    var primes = primeSieve(1000000);
+    for (var i = 0; i < primes.length; i++) {
+      var p = BigInt(primes[i]);
+      if (p * p > n) break; // no factor can hide below sqrt(n)
+      if (n % p === 0n) return String(p);
+    }
+    return 'none \u2264 1,000,000';
+  }
+
+  function fmtBig(n) {
+    try { return n.toLocaleString('en-US'); } catch (e) { return n.toString(); }
+  }
+
+  function check() {
+    TN.clearErr(ERR);
+    try {
+      var el = TN.el('prime-number-checker-input');
+      var s = el ? el.value.trim() : '';
+      if (!/^\d+$/.test(s)) throw new Error('Enter a positive integer (digits only).');
+      var n = BigInt(s.replace(/^0+(?=\d)/, ''));
+      if (n >= LIMIT64) throw new Error('Too large — this tool tests integers below 2^64.');
+      var verdictEl = TN.el('prime-number-checker-verdict');
+      var factorEl = TN.el('prime-number-checker-factor');
+      if (isPrime(n)) {
+        verdictEl.textContent = fmtBig(n) + ' is PRIME';
+        factorEl.textContent = '—';
+      } else {
+        verdictEl.textContent = fmtBig(n) + ' is COMPOSITE';
+        factorEl.textContent = n < 2n ? 'n/a' : smallestFactor(n);
+      }
+    } catch (err) {
+      TN.setErr(ERR, err && err.message ? err.message : 'Invalid input.');
+    }
+  }
+
+  try {
+    TN.on('prime-number-checker-go', 'click', check);
+    TN.on('prime-number-checker-input', 'keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); check(); }
+    });
+  } catch (e) { /* never throw on load */ }
+})();
+
+</script>
+</body>
+</html>

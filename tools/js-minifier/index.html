@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Minifier — Free Online | ToolNest</title>
+<meta name="description" content="Minify JavaScript using the real Terser engine with compression and mangling, showing genuine errors and byte savings.">
+<meta name="keywords" content="js minifier, javascript minifier, minify javascript, terser online, javascript compressor">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/js-minifier/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="JS Minifier — Free Online | ToolNest">
+<meta property="og:description" content="Minify JavaScript using the real Terser engine with compression and mangling, showing genuine errors and byte savings.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JS Minifier","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/js-minifier/","description":"Minify JavaScript using the real Terser engine with compression and mangling, showing genuine errors and byte savings."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the minification work?","acceptedAnswer":{"@type":"Answer","text":"It loads the Terser library and runs Terser.minify with compress and mangle enabled — the same engine many build tools use."}},{"@type":"Question","name":"Will it show me syntax errors in my code?","acceptedAnswer":{"@type":"Answer","text":"Yes. If your code has a syntax error, Terser reports the real error message with its location instead of silently failing."}},{"@type":"Question","name":"Is my code uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The Terser library loads from a CDN, but your code is minified locally in the browser and never sent anywhere."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#developer">Developer Tools</a> &rsaquo; JS Minifier</nav>
+  <div class="tool-hero">
+    <h1>JS Minifier</h1>
+    <p>Minify JavaScript using the real Terser engine with compression and mangling, showing genuine errors and byte savings.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="field">
+    <label for="js-minifier-input">JavaScript input</label>
+    <textarea class="textarea code" id="js-minifier-input" rows="10" placeholder="Paste your JavaScript here..."></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="js-minifier-minify" type="button">Minify JS</button>
+    <button class="btn btn-outline" id="js-minifier-clear" type="button">Clear</button>
+  </div>
+  <div class="error" id="js-minifier-error"></div>
+  <div class="stat-cards hidden mt" id="js-minifier-stats">
+    <div class="stat-card"><div class="v" id="js-minifier-orig">0 B</div><div class="l">Original</div></div>
+    <div class="stat-card"><div class="v" id="js-minifier-min">0 B</div><div class="l">Minified</div></div>
+    <div class="stat-card"><div class="v" id="js-minifier-saved">0%</div><div class="l">Saved</div></div>
+  </div>
+  <div class="result hidden" id="js-minifier-result">
+    <pre id="js-minifier-output"></pre>
+    <div class="btn-row mt">
+      <button class="btn btn-sm" id="js-minifier-copy" type="button">Copy</button>
+      <button class="btn btn-sm btn-outline" id="js-minifier-download" type="button">Download .min.js</button>
+    </div>
+  </div>
+  <p class="note">Minified with the real Terser engine (compress + mangle) in your browser. Only the Terser library loads from a CDN; your code is never sent anywhere.</p>
+</div>
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Paste your JavaScript into the input box.</li><li>Click Minify JS and wait a moment for Terser to run.</li><li>Check the output, or read the real error message if your code has a syntax problem.</li><li>Copy the result or download it as a .min.js file.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>How does the minification work?</summary><p>It loads the Terser library and runs Terser.minify with compress and mangle enabled — the same engine many build tools use.</p></details><details><summary>Will it show me syntax errors in my code?</summary><p>Yes. If your code has a syntax error, Terser reports the real error message with its location instead of silently failing.</p></details><details><summary>Is my code uploaded anywhere?</summary><p>No. The Terser library loads from a CDN, but your code is minified locally in the browser and never sent anywhere.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/api-key-generator/" data-cat="developer" data-search="api key generator generate cryptographically secure api keys with crypto.getrandomvalues — hex, base64, base64url or uuid v4. api key generator random api key uuid generator secure token generator"><span class="fav-btn" data-slug="api-key-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💻</span><span class="t-body"><b>API Key Generator</b><small>Generate cryptographically secure API keys with crypto.getRandomValues — hex, base64, base64…</small><span class="t-tag">Developer Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/ascii-table-reference/" data-cat="developer" data-search="ascii table reference full ascii table 0–127: decimal, hex, octal, character, control-code names and html entities — searchable. ascii table ascii codes ascii chart control characters ascii reference"><span class="fav-btn" data-slug="ascii-table-reference" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💻</span><span class="t-body"><b>ASCII Table Reference</b><small>Full ASCII table 0–127: decimal, hex, octal, character, control-code names and HTML entities…</small><span class="t-tag">Developer Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/badge-generator/" data-cat="developer" data-search="badge generator design css badges and pills — colors, sizes, shapes — with live preview and copy-ready html/css. badge css generator css pill badge status badge code label badge html"><span class="fav-btn" data-slug="badge-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💻</span><span class="t-body"><b>Badge Generator</b><small>Design CSS badges and pills — colors, sizes, shapes — with live preview and copy-ready HTML/…</small><span class="t-tag">Developer Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/base64-encoder-decoder/" data-cat="developer" data-search="base64 encoder / decoder encode text to base64 or decode base64 back to text, with full utf-8 support and a file-to-data-url converter. base64 encoder base64 decoder base64 encode base64 decode file to base64"><span class="fav-btn" data-slug="base64-encoder-decoder" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💻</span><span class="t-body"><b>Base64 Encoder / Decoder</b><small>Encode text to Base64 or decode Base64 back to text, with full UTF-8 support and a file-to-d…</small><span class="t-tag">Developer Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/basic-auth-header-generator/" data-cat="developer" data-search="basic auth header generator encode username:password to a base64 authorization header (unicode-safe) — copy or download. basic auth header base64 authorization http basic auth generator authorization header"><span class="fav-btn" data-slug="basic-auth-header-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💻</span><span class="t-body"><b>Basic Auth Header Generator</b><small>Encode username:password to a Base64 Authorization header (Unicode-safe) — copy or download.</small><span class="t-tag">Developer Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/binary-text-converter/" data-cat="developer" data-search="binary and text converter convert text to binary or hex and back, with full utf-8 awareness and strict input validation. binary to text text to binary hex to text converter"><span class="fav-btn" data-slug="binary-text-converter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💻</span><span class="t-body"><b>Binary and Text Converter</b><small>Convert text to binary or hex and back, with full UTF-8 awareness and strict input validatio…</small><span class="t-tag">Developer Tools</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+<script src="https://cdn.jsdelivr.net/npm/terser@5.31.6/dist/bundle.min.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var P = 'js-minifier-';
+  var lastOutput = '';
+
+  function bytes(s) {
+    try { return new TextEncoder().encode(s).length; }
+    catch (e) { return s.length; }
+  }
+
+  TN.on(P + 'minify', 'click', function () {
+    var code = TN.el(P + 'input').value;
+    if (!code.trim()) { TN.setErr(P + 'error', 'Paste some JavaScript first.'); return; }
+    TN.clearErr(P + 'error');
+    TN.hide(P + 'result');
+    TN.hide(P + 'stats');
+    var btn = TN.el(P + 'minify');
+    var oldLabel = btn.textContent;
+    btn.textContent = 'Minifying…';
+    btn.disabled = true;
+
+    function done() {
+      btn.textContent = oldLabel;
+      btn.disabled = false;
+    }
+
+    Promise.resolve().then(function () {
+      if (typeof Terser === 'undefined') {
+        throw new Error('Terser library failed to load. Check your connection and try again.');
+      }
+      return Terser.minify(code, { compress: {}, mangle: {} });
+    }).then(function (res) {
+      done();
+      if (!res) { throw new Error('Terser returned no result.'); }
+      if (res.error) { throw res.error; }
+      var out = res.code || '';
+      lastOutput = out;
+      TN.el(P + 'output').textContent = out;
+      var o = bytes(code), n = bytes(out);
+      var pct = o > 0 ? Math.round((1 - n / o) * 100) : 0;
+      TN.el(P + 'orig').textContent = TN.fmtBytes(o);
+      TN.el(P + 'min').textContent = TN.fmtBytes(n);
+      TN.el(P + 'saved').textContent = pct + '%';
+      TN.show(P + 'stats');
+      TN.show(P + 'result');
+    }).catch(function (e) {
+      done();
+      var msg = e && e.message ? e.message : String(e);
+      TN.setErr(P + 'error', 'Minify failed: ' + msg);
+    });
+  });
+
+  TN.on(P + 'clear', 'click', function () {
+    TN.el(P + 'input').value = '';
+    TN.clearErr(P + 'error');
+    TN.hide(P + 'result');
+    TN.hide(P + 'stats');
+    lastOutput = '';
+  });
+
+  TN.on(P + 'copy', 'click', function () {
+    if (!lastOutput) { TN.setErr(P + 'error', 'Nothing to copy yet — minify first.'); return; }
+    TN.clearErr(P + 'error');
+    TN.copy(lastOutput).then(null, function () {
+      TN.setErr(P + 'error', 'Copy failed — select the text manually.');
+    });
+  });
+
+  TN.on(P + 'download', 'click', function () {
+    if (!lastOutput) { TN.setErr(P + 'error', 'Nothing to download yet — minify first.'); return; }
+    TN.clearErr(P + 'error');
+    TN.downloadText(lastOutput, 'minified.min.js', 'text/javascript');
+  });
+})();
+
+</script>
+</body>
+</html>

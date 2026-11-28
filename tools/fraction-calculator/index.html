@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraction Calculator — Free Online | ToolNest</title>
+<meta name="description" content="Add, subtract, multiply and divide fractions with simplification.">
+<meta name="keywords" content="fraction calculator, add fractions, simplify fraction">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/fraction-calculator/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Fraction Calculator — Free Online | ToolNest">
+<meta property="og:description" content="Add, subtract, multiply and divide fractions with simplification.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Fraction Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/fraction-calculator/","description":"Add, subtract, multiply and divide fractions with simplification."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the fraction simplified?","acceptedAnswer":{"@type":"Answer","text":"With Euclid's algorithm: the greatest common divisor of the numerator and denominator is divided out of both."}},{"@type":"Question","name":"What if I enter a zero denominator?","acceptedAnswer":{"@type":"Answer","text":"The denominator must never be zero, and division by a fraction equal to zero is rejected with an error."}},{"@type":"Question","name":"Can I enter mixed numbers?","acceptedAnswer":{"@type":"Answer","text":"Yes — enter a whole part in the first box, or leave it blank for a pure fraction like 3/4."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#math">Math &amp; Numbers</a> &rsaquo; Fraction Calculator</nav>
+  <div class="tool-hero">
+    <h1>Fraction Calculator</h1>
+    <p>Add, subtract, multiply and divide fractions with simplification.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="grid2">
+    <div class="field">
+      <label>First fraction</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <input type="number" class="input" id="fraction-calculator-a-whole" placeholder="Whole" step="1">
+        <input type="number" class="input" id="fraction-calculator-a-num" placeholder="Numer." step="1">
+        <input type="number" class="input" id="fraction-calculator-a-den" placeholder="Denom." step="1">
+      </div>
+    </div>
+    <div class="field">
+      <label>Second fraction</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <input type="number" class="input" id="fraction-calculator-b-whole" placeholder="Whole" step="1">
+        <input type="number" class="input" id="fraction-calculator-b-num" placeholder="Numer." step="1">
+        <input type="number" class="input" id="fraction-calculator-b-den" placeholder="Denom." step="1">
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field">
+      <label for="fraction-calculator-op">Operation</label>
+      <select class="select" id="fraction-calculator-op">
+        <option value="+">Add (+)</option>
+        <option value="-">Subtract (&minus;)</option>
+        <option value="*">Multiply (&times;)</option>
+        <option value="/">Divide (&divide;)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button type="button" class="btn btn-primary" id="fraction-calculator-go">Calculate</button>
+    </div>
+  </div>
+  <div class="error" id="fraction-calculator-error"></div>
+  <div class="result" id="fraction-calculator-result">
+    <div class="stat-cards">
+      <div class="stat-card"><div class="v" id="fraction-calculator-simple">&ndash;</div><div class="l">Simplified</div></div>
+      <div class="stat-card"><div class="v" id="fraction-calculator-mixed">&ndash;</div><div class="l">Mixed number</div></div>
+      <div class="stat-card"><div class="v" id="fraction-calculator-decimal">&ndash;</div><div class="l">Decimal</div></div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Enter both fractions: whole part, numerator and denominator for each.</li><li>Pick the operator: add, subtract, multiply or divide.</li><li>Press Calculate to see the simplified fraction.</li><li>Also see the mixed-number form and the decimal value.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>How is the fraction simplified?</summary><p>With Euclid&#39;s algorithm: the greatest common divisor of the numerator and denominator is divided out of both.</p></details><details><summary>What if I enter a zero denominator?</summary><p>The denominator must never be zero, and division by a fraction equal to zero is rejected with an error.</p></details><details><summary>Can I enter mixed numbers?</summary><p>Yes — enter a whole part in the first box, or leave it blank for a pure fraction like 3/4.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/24-game-solver/" data-cat="math" data-search="24 game solver solve the 24 game exhaustively: every ordering, operation and parenthesization is tried with exact fraction arithmetic, and all distinct solutions are shown. 24 game solver make 24 solver 24 puzzle arithmetic puzzle solver"><span class="fav-btn" data-slug="24-game-solver" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>24 Game Solver</b><small>Solve the 24 game exhaustively: every ordering, operation and parenthesization is tried with…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/ancient-numerals-converter/" data-cat="math" data-search="ancient numerals converter convert decimal numbers to roman, egyptian hieroglyphic, babylonian cuneiform and mayan numerals — with roman numerals also decoded back to decimal. roman numerals egyptian numerals babylonian numerals mayan numerals ancient numbers"><span class="fav-btn" data-slug="ancient-numerals-converter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Ancient Numerals Converter</b><small>Convert decimal numbers to Roman, Egyptian hieroglyphic, Babylonian cuneiform and Mayan nume…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/arithmetic-sequence-calculator/" data-cat="math" data-search="arithmetic sequence calculator from the first term and common difference get the nth term and the sum of the first n terms. arithmetic sequence arithmetic progression nth term sum of arithmetic series common difference"><span class="fav-btn" data-slug="arithmetic-sequence-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Arithmetic Sequence Calculator</b><small>From the first term and common difference get the nth term and the sum of the first n terms.</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/base-n-arithmetic/" data-cat="math" data-search="base-n arithmetic add, subtract, multiply and divide numbers in any base from 2 to 36 with exact bigint math and a full conversion breakdown. base n arithmetic binary addition hexadecimal calculator base 36 math"><span class="fav-btn" data-slug="base-n-arithmetic" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Base-N Arithmetic</b><small>Add, subtract, multiply and divide numbers in any base from 2 to 36 with exact BigInt math a…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/bayes-theorem-calculator/" data-cat="math" data-search="bayes theorem calculator compute posterior probabilities from prior, sensitivity and specificity with the full bayes formula, natural frequencies and a probability tree. bayes theorem calculator posterior probability sensitivity specificity medical test probability"><span class="fav-btn" data-slug="bayes-theorem-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>Bayes Theorem Calculator</b><small>Compute posterior probabilities from prior, sensitivity and specificity with the full Bayes …</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/bcd-converter/" data-cat="math" data-search="bcd converter convert decimal numbers to binary-coded decimal (packed and unpacked) and decode bcd back to decimal, with per-digit nibble breakdowns. bcd converter binary coded decimal packed bcd unpacked bcd bcd decoder"><span class="fav-btn" data-slug="bcd-converter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📐</span><span class="t-body"><b>BCD Converter</b><small>Convert decimal numbers to Binary-Coded Decimal (packed and unpacked) and decode BCD back to…</small><span class="t-tag">Math &amp; Numbers</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var ERR = 'fraction-calculator-error';
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a;
+  }
+
+  function readFrac(prefix) {
+    function val(id) {
+      var el = TN.el(id);
+      var s = el ? el.value.trim() : '';
+      if (s === '') return 0;
+      var n = Number(s);
+      if (!isFinite(n) || Math.floor(n) !== n) throw new Error('Enter whole integers only.');
+      return n;
+    }
+    var w = val(prefix + '-whole');
+    var num = val(prefix + '-num');
+    var den = val(prefix + '-den');
+    if (den === 0) throw new Error('Denominator cannot be zero.');
+    var sign = (w < 0 || num < 0) ? -1 : 1;
+    var n = sign * (Math.abs(w) * Math.abs(den) + Math.abs(num));
+    var d = Math.abs(den);
+    return { n: n, d: d };
+  }
+
+  function simplify(n, d) {
+    if (d === 0) throw new Error('Denominator cannot be zero.');
+    if (d < 0) { n = -n; d = -d; }
+    var g = gcd(n, d) || 1;
+    return { n: n / g, d: d / g };
+  }
+
+  function toMixed(f) {
+    var n = f.n, d = f.d;
+    if (n === 0) return '0';
+    var whole = Math.trunc(n / d);
+    var rem = Math.abs(n % d);
+    if (rem === 0) return String(whole);
+    if (whole === 0) return (n < 0 ? '−' : '') + rem + '/' + d;
+    return whole + ' ' + rem + '/' + d;
+  }
+
+  function toSimple(f) {
+    if (f.d === 1) return String(f.n);
+    return f.n + '/' + f.d;
+  }
+
+  function calc() {
+    TN.clearErr(ERR);
+    try {
+      var a = readFrac('fraction-calculator-a');
+      var b = readFrac('fraction-calculator-b');
+      var opEl = TN.el('fraction-calculator-op');
+      var op = opEl ? opEl.value : '+';
+      var n, d;
+      if (op === '+') { n = a.n * b.d + b.n * a.d; d = a.d * b.d; }
+      else if (op === '-') { n = a.n * b.d - b.n * a.d; d = a.d * b.d; }
+      else if (op === '*') { n = a.n * b.n; d = a.d * b.d; }
+      else {
+        if (b.n === 0) throw new Error('Cannot divide by zero.');
+        n = a.n * b.d; d = a.d * b.n;
+      }
+      var f = simplify(n, d);
+      TN.el('fraction-calculator-simple').textContent = toSimple(f);
+      TN.el('fraction-calculator-mixed').textContent = toMixed(f);
+      TN.el('fraction-calculator-decimal').textContent = parseFloat((f.n / f.d).toFixed(8)).toString();
+    } catch (err) {
+      TN.setErr(ERR, err && err.message ? err.message : 'Invalid input.');
+    }
+  }
+
+  try {
+    TN.on('fraction-calculator-go', 'click', calc);
+  } catch (e) { /* never throw on load */ }
+})();
+
+</script>
+</body>
+</html>

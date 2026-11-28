@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Money Calculator — Free Online | ToolNest</title>
+<meta name="description" content="Estimate how much a YouTube channel earns from views: pick your niche, enter monthly views, and see realistic monthly and yearly earnings ranges in USD and PKR using real RPM data.">
+<meta name="keywords" content="youtube money calculator, youtube earnings calculator, how much do youtubers make, youtube rpm calculator, youtube income calculator">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/youtube-money-calculator/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="YouTube Money Calculator — Free Online | ToolNest">
+<meta property="og:description" content="Estimate how much a YouTube channel earns from views: pick your niche, enter monthly views, and see realistic monthly and yearly earnings ranges in USD and PKR using real RPM data.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"YouTube Money Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/youtube-money-calculator/","description":"Estimate how much a YouTube channel earns from views: pick your niche, enter monthly views, and see realistic monthly and yearly earnings ranges in USD and PKR using real RPM data."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is RPM and how is it different from CPM?","acceptedAnswer":{"@type":"Answer","text":"CPM is what advertisers pay per 1,000 ad views; RPM is what the creator actually receives per 1,000 video views after YouTube's 45% share and counting views without ads. RPM is the honest number for earnings estimates."}},{"@type":"Question","name":"How many views do I need to earn $1,000 a month?","acceptedAnswer":{"@type":"Answer","text":"At an entertainment RPM of $3, about 333,000 monthly views. Finance channels at $25 RPM need only about 40,000 — niche matters more than raw views."}},{"@type":"Question","name":"Are these numbers guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No — they are ranges based on typical RPMs. Audience location, video length and advertiser demand move real earnings up or down."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#social">Social Media</a> &rsaquo; YouTube Money Calculator</nav>
+  <div class="tool-hero">
+    <h1>YouTube Money Calculator</h1>
+    <p>Estimate how much a YouTube channel earns from views: pick your niche, enter monthly views, and see realistic monthly and yearly earnings ranges in USD and PKR using real RPM data.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="grid2">
+    <div class="field"><label for="youtube-money-calculator-views">Monthly views</label><input type="number" class="input" id="youtube-money-calculator-views" min="0" value="100000"></div>
+    <div class="field"><label for="youtube-money-calculator-niche">Channel niche</label>
+      <select class="select" id="youtube-money-calculator-niche">
+        <option value="15,35">Finance &amp; business (RPM $15–35)</option>
+        <option value="8,20">Technology (RPM $8–20)</option>
+        <option value="6,15">Education (RPM $6–15)</option>
+        <option value="2,6">Gaming (RPM $2–6)</option>
+        <option value="1.5,5" selected>Entertainment (RPM $1.5–5)</option>
+        <option value="1,4">Vlogs &amp; lifestyle (RPM $1–4)</option>
+        <option value="0.5,2">Music (RPM $0.5–2)</option>
+        <option value="1,3">Kids content (RPM $1–3)</option>
+      </select></div>
+    <div class="field"><label for="youtube-money-calculator-rpmmin">Custom RPM min ($) <span class="hint">(optional override)</span></label><input type="number" class="input" id="youtube-money-calculator-rpmmin" min="0" step="0.1" placeholder=""></div>
+    <div class="field"><label for="youtube-money-calculator-rpmmax">Custom RPM max ($) <span class="hint">(optional override)</span></label><input type="number" class="input" id="youtube-money-calculator-rpmmax" min="0" step="0.1" placeholder=""></div>
+  </div>
+  <div class="error" id="youtube-money-calculator-error"></div>
+  <div class="stat-cards">
+    <div class="stat-card"><div class="v" id="youtube-money-calculator-monthly">$0 – $0</div><div class="l">Estimated monthly earnings</div></div>
+    <div class="stat-card"><div class="v" id="youtube-money-calculator-yearly">$0 – $0</div><div class="l">Estimated yearly earnings</div></div>
+    <div class="stat-card"><div class="v" id="youtube-money-calculator-pkr">—</div><div class="l">Monthly in PKR (approx)</div></div>
+  </div>
+  <p class="note">Estimates use RPM (what a creator actually keeps per 1,000 views after YouTube's share). Real earnings vary with audience country, watch time and season — treat this as a realistic range, not a promise.</p>
+</div>
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Enter your channel&#39;s monthly views.</li><li>Pick your niche — each has a realistic RPM range — or type your own RPM.</li><li>See monthly and yearly earnings estimates in USD and PKR instantly.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>What is RPM and how is it different from CPM?</summary><p>CPM is what advertisers pay per 1,000 ad views; RPM is what the creator actually receives per 1,000 video views after YouTube&#39;s 45% share and counting views without ads. RPM is the honest number for earnings estimates.</p></details><details><summary>How many views do I need to earn $1,000 a month?</summary><p>At an entertainment RPM of $3, about 333,000 monthly views. Finance channels at $25 RPM need only about 40,000 — niche matters more than raw views.</p></details><details><summary>Are these numbers guaranteed?</summary><p>No — they are ranges based on typical RPMs. Audience location, video length and advertiser demand move real earnings up or down.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/bio-generator/" data-cat="social" data-search="bio generator create 4 polished social-media bios from your name, profession and interests in professional, funny, minimalist or inspirational tones. click to copy. bio generator instagram bio ideas social media bio"><span class="fav-btn" data-slug="bio-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📣</span><span class="t-body"><b>Bio Generator</b><small>Create 4 polished social-media bios from your name, profession and interests in Professional…</small><span class="t-tag">Social Media</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/caption-counter/" data-cat="social" data-search="instagram caption counter write instagram captions with live stats — characters vs the 2,200 limit, hashtags, mentions and the 125-char fold preview. instagram caption counter caption character limit hashtag counter instagram caption length"><span class="fav-btn" data-slug="caption-counter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📣</span><span class="t-body"><b>Instagram Caption Counter</b><small>Write Instagram captions with live stats — characters vs the 2,200 limit, hashtags, mentions…</small><span class="t-tag">Social Media</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/caption-generator/" data-cat="social" data-search="caption generator get 6 engaging captions for any topic in funny, aesthetic, motivational, savage or cute moods, plus a matching hashtag line. one-tap copy included. caption generator instagram captions social media captions"><span class="fav-btn" data-slug="caption-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📣</span><span class="t-body"><b>Caption Generator</b><small>Get 6 engaging captions for any topic in Funny, Aesthetic, Motivational, Savage or Cute mood…</small><span class="t-tag">Social Media</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/content-calendar-maker/" data-cat="social" data-search="content calendar maker plan a month of social posts: schedule content per day, save and export. content calendar social media calendar post scheduler planner content planner"><span class="fav-btn" data-slug="content-calendar-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📣</span><span class="t-body"><b>Content Calendar Maker</b><small>Plan a month of social posts: schedule content per day, save and export.</small><span class="t-tag">Social Media</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/engagement-rate-calculator/" data-cat="social" data-search="engagement rate calculator calculate engagement rate from likes, comments, shares and followers or reach. engagement rate calculator instagram engagement rate social media engagement er calculator"><span class="fav-btn" data-slug="engagement-rate-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📣</span><span class="t-body"><b>Engagement Rate Calculator</b><small>Calculate engagement rate from likes, comments, shares and followers or reach.</small><span class="t-tag">Social Media</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/facebook-ad-copy-generator/" data-cat="social" data-search="facebook ad copy generator generate facebook ad copy: primary text, headline and cta combinations. facebook ad copy fb ad generator ad copy generator facebook ads text"><span class="fav-btn" data-slug="facebook-ad-copy-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">📣</span><span class="t-body"><b>Facebook Ad Copy Generator</b><small>Generate Facebook ad copy: primary text, headline and CTA combinations.</small><span class="t-tag">Social Media</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var SLUG = 'youtube-money-calculator';
+  var pkrRate = null;
+  function num(id) { var e = TN.el(SLUG + '-' + id); var v = e ? parseFloat(e.value) : NaN; return v; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc() {
+    TN.clearErr(SLUG + '-error');
+    var views = num('views');
+    if (isNaN(views) || views < 0) views = 0;
+    var niche = (TN.el(SLUG + '-niche') || {}).value || '1.5,5';
+    var parts = niche.split(',');
+    var lo = parseFloat(parts[0]), hi = parseFloat(parts[1]);
+    var cMin = num('rpmmin'), cMax = num('rpmmax');
+    if (!isNaN(cMin) && cMin >= 0) lo = cMin;
+    if (!isNaN(cMax) && cMax >= 0) hi = cMax;
+    if (hi < lo) hi = lo;
+    var mLo = views / 1000 * lo, mHi = views / 1000 * hi;
+    TN.el(SLUG + '-monthly').textContent = money(mLo) + ' – ' + money(mHi);
+    TN.el(SLUG + '-yearly').textContent = money(mLo * 12) + ' – ' + money(mHi * 12);
+    var pkrEl = TN.el(SLUG + '-pkr');
+    if (pkrEl) {
+      pkrEl.textContent = pkrRate ? 'PKR ' + Math.round(mLo * pkrRate).toLocaleString('en-US') + ' – ' + Math.round(mHi * pkrRate).toLocaleString('en-US') : '—';
+    }
+  }
+  ['views', 'niche', 'rpmmin', 'rpmmax'].forEach(function (k) {
+    TN.on(SLUG + '-' + k, 'input', calc);
+    TN.on(SLUG + '-' + k, 'change', calc);
+  });
+  fetch('/api/rates?base=USD').then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.rates && j.rates.PKR) { pkrRate = j.rates.PKR; calc(); }
+  }).catch(function () {});
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes App — Free Online | ToolNest</title>
+<meta name="description" content="Write and organize notes with titles, instant search and last-edited timestamps. Everything is saved in your browser, and you can export all notes as a .txt file.">
+<meta name="keywords" content="notes app, online notepad, sticky notes, note taking">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/notes-app/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Notes App — Free Online | ToolNest">
+<meta property="og:description" content="Write and organize notes with titles, instant search and last-edited timestamps. Everything is saved in your browser, and you can export all notes as a .txt file.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Notes App","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/notes-app/","description":"Write and organize notes with titles, instant search and last-edited timestamps. Everything is saved in your browser, and you can export all notes as a .txt file."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are my notes stored?","acceptedAnswer":{"@type":"Answer","text":"Your notes live in your browser's localStorage on this device only. They are not uploaded anywhere, so clearing site data or switching devices will lose them unless you export first."}},{"@type":"Question","name":"Can I back up my notes?","acceptedAnswer":{"@type":"Answer","text":"Yes — click \"Export All (.txt)\" at any time to download every note with its title and last-edited timestamp as a plain text file."}},{"@type":"Question","name":"Are my notes synced between devices?","acceptedAnswer":{"@type":"Answer","text":"No, notes are private to this browser. They never leave your device — the export file is the only way to move them elsewhere."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#fun">Fun &amp; Lifestyle</a> &rsaquo; Notes App</nav>
+  <div class="tool-hero">
+    <h1>Notes App</h1>
+    <p>Write and organize notes with titles, instant search and last-edited timestamps. Everything is saved in your browser, and you can export all notes as a .txt file.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="field">
+    <label for="notes-app-search">Search notes</label>
+    <input class="input" id="notes-app-search" type="text" placeholder="Type to filter notes..." autocomplete="off">
+  </div>
+  <div class="row mt">
+    <div class="field" style="flex:1;min-width:200px;">
+      <label>Your notes</label>
+      <ul class="file-list" id="notes-app-list"></ul>
+      <p class="muted" id="notes-app-empty">No notes yet. Create one to get started.</p>
+    </div>
+    <div class="field" style="flex:2;min-width:260px;">
+      <label for="notes-app-title">Title</label>
+      <input class="input" id="notes-app-title" type="text" placeholder="Note title" maxlength="120" autocomplete="off">
+      <div class="field mt">
+        <label for="notes-app-body">Body</label>
+        <textarea class="textarea" id="notes-app-body" rows="10" placeholder="Write your note here..."></textarea>
+      </div>
+      <p class="muted" id="notes-app-edited"></p>
+    </div>
+  </div>
+  <div class="btn-row mt">
+    <button class="btn btn-primary" id="notes-app-new" type="button">New Note</button>
+    <button class="btn btn-danger" id="notes-app-delete" type="button">Delete Note</button>
+    <button class="btn btn-outline" id="notes-app-export" type="button">Export All (.txt)</button>
+  </div>
+  <div class="error" id="notes-app-error"></div>
+  <p class="note">Notes save automatically as you type and stay in this browser only. Nothing is uploaded anywhere.</p>
+</div>
+
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Click &quot;New Note&quot; and give it a title.</li><li>Write the note body — your changes save automatically.</li><li>Use the search box to filter your notes instantly.</li><li>Select a note to edit it, or export everything as .txt.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>Where are my notes stored?</summary><p>Your notes live in your browser&#39;s localStorage on this device only. They are not uploaded anywhere, so clearing site data or switching devices will lose them unless you export first.</p></details><details><summary>Can I back up my notes?</summary><p>Yes — click &quot;Export All (.txt)&quot; at any time to download every note with its title and last-edited timestamp as a plain text file.</p></details><details><summary>Are my notes synced between devices?</summary><p>No, notes are private to this browser. They never leave your device — the export file is the only way to move them elsewhere.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/100-day-challenge-tracker/" data-cat="fun" data-search="100-day challenge tracker track a 100-day challenge with a checkable 100-cell grid, streaks and stats. 100 day challenge habit tracker 100 days challenge tracker streak tracker"><span class="fav-btn" data-slug="100-day-challenge-tracker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>100-Day Challenge Tracker</b><small>Track a 100-day challenge with a checkable 100-cell grid, streaks and stats.</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/24-game/" data-cat="fun" data-search="24 game the 24 game — combine four numbers with + − × ÷ to make 24. built-in solver guarantees every deal and gives hints. 24 game make 24 game 24 puzzle solver math puzzle game"><span class="fav-btn" data-slug="24-game" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>24 Game</b><small>The 24 Game — combine four numbers with + − × ÷ to make 24. Built-in solver guarantees every…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/aim-trainer-game/" data-cat="fun" data-search="aim trainer game test and train your aim — targets pop up at random spots for 30 seconds. hits, misses and accuracy are tracked live. aim trainer aim test reaction test click speed test fps aim trainer"><span class="fav-btn" data-slug="aim-trainer-game" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Aim Trainer Game</b><small>Test and train your aim — targets pop up at random spots for 30 seconds. Hits, misses and ac…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/asteroid-shooter/" data-cat="fun" data-search="asteroid shooter asteroid shooter — rotate, thrust and blast splitting asteroids on canvas. 3 lives, rising levels. asteroid shooter game asteroids game online space shooter canvas"><span class="fav-btn" data-slug="asteroid-shooter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Asteroid Shooter</b><small>Asteroid Shooter — rotate, thrust and blast splitting asteroids on canvas. 3 lives, rising l…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/attendance-tracker/" data-cat="fun" data-search="attendance tracker track class attendance: roster with present/absent marks per date and % summaries. attendance tracker class attendance student attendance roll call app"><span class="fav-btn" data-slug="attendance-tracker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Attendance Tracker</b><small>Track class attendance: roster with present/absent marks per date and % summaries.</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/baby-name-generator/" data-cat="fun" data-search="baby name generator discover baby names by gender and origin — pakistani, arabic, western, indian or turkish — with meanings, random picks and tap-to-copy. baby name generator baby names with meanings muslim baby names boy girl names"><span class="fav-btn" data-slug="baby-name-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Baby Name Generator</b><small>Discover baby names by gender and origin — Pakistani, Arabic, Western, Indian or Turkish — w…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var P = 'notes-app-';
+  function g(id) { return document.getElementById(P + id); }
+
+  var search = g('search'), list = g('list'), titleIn = g('title'), bodyIn = g('body');
+  if (!search || !list || !titleIn || !bodyIn) return;
+
+  var KEY = 'tn_notes_app';
+  var notes = [];
+  var selectedId = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) notes = parsed.filter(function (n) {
+          return n && typeof n.body === 'string';
+        });
+      }
+    } catch (e) { notes = []; }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) { /* private mode */ }
+  }
+
+  function fmtTime(ts) {
+    try {
+      return new Date(ts).toLocaleString(undefined, {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) { return ''; }
+  }
+
+  function getSelected() {
+    for (var i = 0; i < notes.length; i++) {
+      if (notes[i].id === selectedId) return notes[i];
+    }
+    return null;
+  }
+
+  function renderList() {
+    var q = (search.value || '').trim().toLowerCase();
+    var html = '';
+    var shown = 0;
+    // Newest first
+    var sorted = notes.slice().sort(function (a, b) { return b.updated - a.updated; });
+    for (var i = 0; i < sorted.length; i++) {
+      var n = sorted[i];
+      var title = (n.title || '').trim();
+      if (q && title.toLowerCase().indexOf(q) === -1 && n.body.toLowerCase().indexOf(q) === -1) continue;
+      shown++;
+      var label = title || '(untitled)';
+      var sel = n.id === selectedId ? ' style="background:#eef;"' : '';
+      html += '<li' + sel + '><button class="btn btn-outline btn-sm" data-note-id="' + TN.esc(n.id) + '" type="button" style="width:100%;text-align:left;">' +
+        TN.esc(label.length > 32 ? label.slice(0, 32) + '...' : label) +
+        '<br><span class="muted" style="font-size:.75rem;">' + TN.esc(fmtTime(n.updated)) + '</span></button></li>';
+    }
+    list.innerHTML = html;
+    var empty = g('empty');
+    if (empty) empty.style.display = (notes.length === 0) ? '' : (shown === 0 ? '' : 'none');
+    if (empty && notes.length > 0 && shown === 0) empty.textContent = 'No notes match your search.';
+    else if (empty) empty.textContent = 'No notes yet. Create one to get started.';
+  }
+
+  function renderEditor() {
+    var n = getSelected();
+    var edited = g('edited');
+    var del = g('delete');
+    if (!n) {
+      titleIn.value = '';
+      bodyIn.value = '';
+      titleIn.disabled = true;
+      bodyIn.disabled = true;
+      if (del) del.disabled = true;
+      if (edited) edited.textContent = '';
+      return;
+    }
+    titleIn.disabled = false;
+    bodyIn.disabled = false;
+    if (del) del.disabled = false;
+    if (titleIn.value !== n.title) titleIn.value = n.title;
+    if (bodyIn.value !== n.body) bodyIn.value = n.body;
+    if (edited) edited.textContent = 'Last edited: ' + fmtTime(n.updated);
+  }
+
+  function newNote() {
+    TN.clearErr(P + 'error');
+    var n = { id: Date.now() + '-' + Math.floor(Math.random() * 1e6), title: '', body: '', updated: Date.now() };
+    notes.push(n);
+    selectedId = n.id;
+    save();
+    renderList();
+    renderEditor();
+    try { titleIn.focus(); } catch (e) { /* ignore */ }
+  }
+
+  function deleteNote() {
+    var n = getSelected();
+    if (!n) return;
+    notes = notes.filter(function (x) { return x.id !== n.id; });
+    selectedId = null;
+    save();
+    renderList();
+    renderEditor();
+  }
+
+  var saveTimer = null;
+  function queueSave() {
+    if (saveTimer !== null) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      saveTimer = null;
+      var n = getSelected();
+      if (!n) return;
+      var t = titleIn.value.slice(0, 120);
+      var b = bodyIn.value;
+      if (t === n.title && b === n.body) return;
+      n.title = t;
+      n.body = b;
+      n.updated = Date.now();
+      save();
+      renderList();
+      renderEditor();
+    }, 400);
+  }
+
+  function exportAll() {
+    TN.clearErr(P + 'error');
+    if (notes.length === 0) {
+      TN.setErr(P + 'error', 'There are no notes to export yet.');
+      return;
+    }
+    var sorted = notes.slice().sort(function (a, b) { return b.updated - a.updated; });
+    var parts = [];
+    for (var i = 0; i < sorted.length; i++) {
+      var n = sorted[i];
+      parts.push('=== ' + ((n.title || '').trim() || '(untitled)') + ' ===');
+      parts.push('Last edited: ' + fmtTime(n.updated));
+      parts.push('');
+      parts.push(n.body);
+      parts.push('');
+    }
+    var stamp = new Date().toISOString().slice(0, 10);
+    TN.downloadText(parts.join('\n'), 'toolnest-notes-' + stamp + '.txt', 'text/plain');
+  }
+
+  list.onclick = function (e) {
+    var tgt = e.target;
+    var id = null;
+    while (tgt && tgt !== list) {
+      if (tgt.getAttribute && tgt.getAttribute('data-note-id')) { id = tgt.getAttribute('data-note-id'); break; }
+      tgt = tgt.parentNode;
+    }
+    if (id) {
+      selectedId = id;
+      renderList();
+      renderEditor();
+    }
+  };
+
+  TN.on(search, 'input', renderList);
+  TN.on(titleIn, 'input', queueSave);
+  TN.on(bodyIn, 'input', queueSave);
+  TN.on(g('new'), 'click', newNote);
+  TN.on(g('delete'), 'click', deleteNote);
+  TN.on(g('export'), 'click', exportAll);
+
+  load();
+  if (notes.length > 0) {
+    var sorted0 = notes.slice().sort(function (a, b) { return b.updated - a.updated; });
+    selectedId = sorted0[0].id;
+  }
+  renderList();
+  renderEditor();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Countdown Timer — Free Online | ToolNest</title>
+<meta name="description" content="Live ticking countdown to any future date and time.">
+<meta name="keywords" content="countdown timer, event countdown, countdown to date">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/event-countdown/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Event Countdown Timer — Free Online | ToolNest">
+<meta property="og:description" content="Live ticking countdown to any future date and time.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Event Countdown Timer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/event-countdown/","description":"Live ticking countdown to any future date and time."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How often does the countdown update?","acceptedAnswer":{"@type":"Answer","text":"Every second with setInterval, from your device clock. It keeps ticking while the tab is open and stops at zero."}},{"@type":"Question","name":"What if the date is in the past?","acceptedAnswer":{"@type":"Answer","text":"It shows a friendly message that the date has passed, instead of negative numbers."}},{"@type":"Question","name":"Does it send reminders?","acceptedAnswer":{"@type":"Answer","text":"No — it counts down in your browser only. Close the tab and it stops; nothing is stored or sent anywhere."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#time">Time &amp; Date</a> &rsaquo; Event Countdown Timer</nav>
+  <div class="tool-hero">
+    <h1>Event Countdown Timer</h1>
+    <p>Live ticking countdown to any future date and time.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="grid2">
+    <div class="field">
+      <label for="event-countdown-name">Event name</label>
+      <input type="text" class="input" id="event-countdown-name" placeholder="e.g. New Year" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="event-countdown-dt">Date and time</label>
+      <input type="datetime-local" class="input" id="event-countdown-dt">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn btn-primary" id="event-countdown-start">Start countdown</button>
+    <button type="button" class="btn btn-outline" id="event-countdown-stop">Stop</button>
+  </div>
+  <div class="error" id="event-countdown-error"></div>
+  <div class="result" id="event-countdown-result">
+    <p class="note" id="event-countdown-title" style="text-align:center;font-weight:bold;"></p>
+    <div class="stat-cards" id="event-countdown-digits">
+      <div class="stat-card"><div class="v" id="event-countdown-d" style="font-size:2.2em;">&ndash;</div><div class="l">Days</div></div>
+      <div class="stat-card"><div class="v" id="event-countdown-h" style="font-size:2.2em;">&ndash;</div><div class="l">Hours</div></div>
+      <div class="stat-card"><div class="v" id="event-countdown-m" style="font-size:2.2em;">&ndash;</div><div class="l">Minutes</div></div>
+      <div class="stat-card"><div class="v" id="event-countdown-s" style="font-size:2.2em;">&ndash;</div><div class="l">Seconds</div></div>
+    </div>
+    <p class="note" id="event-countdown-msg" style="text-align:center;"></p>
+  </div>
+</div>
+
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Give the event a name.</li><li>Pick the future date and time.</li><li>Press Start countdown.</li><li>Watch the days, hours, minutes and seconds tick down live.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>How often does the countdown update?</summary><p>Every second with setInterval, from your device clock. It keeps ticking while the tab is open and stops at zero.</p></details><details><summary>What if the date is in the past?</summary><p>It shows a friendly message that the date has passed, instead of negative numbers.</p></details><details><summary>Does it send reminders?</summary><p>No — it counts down in your browser only. Close the tab and it stops; nothing is stored or sent anywhere.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/add-subtract-days-calculator/" data-cat="time" data-search="add / subtract days calculator add or subtract days, weeks, months or years from any date. optional business-days-only mode skips weekends automatically. add days to date subtract days calculator date plus days business days calculator date arithmetic"><span class="fav-btn" data-slug="add-subtract-days-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⏰</span><span class="t-body"><b>Add / Subtract Days Calculator</b><small>Add or subtract days, weeks, months or years from any date. Optional business-days-only mode…</small><span class="t-tag">Time &amp; Date</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/anniversary-calculator/" data-cat="time" data-search="anniversary calculator track any anniversary: days until the next one, which number it is (10th, 25th…), total days together and the weekday it falls on. anniversary calculator wedding anniversary countdown how many days until anniversary anniversary date tracker years together calculator"><span class="fav-btn" data-slug="anniversary-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⏰</span><span class="t-body"><b>Anniversary Calculator</b><small>Track any anniversary: days until the next one, which number it is (10th, 25th…), total days…</small><span class="t-tag">Time &amp; Date</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/bill-due-tracker/" data-cat="time" data-search="bill due tracker never miss a payment — track recurring monthly bills with automatic next-due dates, days remaining and urgency sorting. bill due tracker bill reminder recurring bills tracker monthly bills organizer due date tracker"><span class="fav-btn" data-slug="bill-due-tracker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⏰</span><span class="t-body"><b>Bill Due Tracker</b><small>Never miss a payment — track recurring monthly bills with automatic next-due dates, days rem…</small><span class="t-tag">Time &amp; Date</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/billable-hours-calculator/" data-cat="time" data-search="billable hours calculator turn hours into invoices: billable hours × rate, utilization percentage against non-billable time, and the final invoice total. billable hours invoice calculator utilization rate freelance rate calculator"><span class="fav-btn" data-slug="billable-hours-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⏰</span><span class="t-body"><b>Billable Hours Calculator</b><small>Turn hours into invoices: billable hours × rate, utilization percentage against non-billable…</small><span class="t-tag">Time &amp; Date</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/birthday-reminder-list/" data-cat="time" data-search="birthday reminder list never miss a birthday: names and dates with days-until countdowns, next upcoming birthday highlighted, saved in your browser. birthday reminder birthday tracker birthday countdown never forget birthday"><span class="fav-btn" data-slug="birthday-reminder-list" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⏰</span><span class="t-body"><b>Birthday Reminder List</b><small>Never miss a birthday: names and dates with days-until countdowns, next upcoming birthday hi…</small><span class="t-tag">Time &amp; Date</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/business-days-calculator/" data-cat="time" data-search="business days calculator count working days between two dates, excluding weekends and your own custom holidays, with a full breakdown. business days calculator working days calculator weekdays between dates net workdays business days excluding holidays"><span class="fav-btn" data-slug="business-days-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⏰</span><span class="t-body"><b>Business Days Calculator</b><small>Count working days between two dates, excluding weekends and your own custom holidays, with …</small><span class="t-tag">Time &amp; Date</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var ERR = 'event-countdown-error';
+  var timer = null;
+  var target = null;
+  var label = '';
+
+  function pad(n) { return ('0' + n).slice(-2); }
+
+  function tick() {
+    if (!target) return;
+    var diff = target - Date.now();
+    var msg = TN.el('event-countdown-msg');
+    if (diff <= 0) {
+      stop();
+      TN.el('event-countdown-d').textContent = '0';
+      TN.el('event-countdown-h').textContent = '00';
+      TN.el('event-countdown-m').textContent = '00';
+      TN.el('event-countdown-s').textContent = '00';
+      if (msg) msg.textContent = 'That date has passed' + (label ? ' — ' + label + ' is over!' : '.');
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    TN.el('event-countdown-d').textContent = String(Math.floor(s / 86400));
+    TN.el('event-countdown-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    TN.el('event-countdown-m').textContent = pad(Math.floor(s % 3600 / 60));
+    TN.el('event-countdown-s').textContent = pad(s % 60);
+    if (msg) msg.textContent = '';
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    target = null;
+  }
+
+  function start() {
+    TN.clearErr(ERR);
+    stop();
+    var dtEl = TN.el('event-countdown-dt');
+    var nameEl = TN.el('event-countdown-name');
+    var v = dtEl ? dtEl.value : '';
+    if (!v) { TN.setErr(ERR, 'Pick a date and time first.'); return; }
+    var t = new Date(v);
+    if (isNaN(t.getTime())) { TN.setErr(ERR, 'That date and time is not valid.'); return; }
+    if (t.getTime() <= Date.now()) { TN.setErr(ERR, 'Pick a future date and time.'); return; }
+    target = t.getTime();
+    label = nameEl ? nameEl.value.trim() : '';
+    var title = TN.el('event-countdown-title');
+    if (title) title.textContent = label ? 'Countdown to ' + label : 'Countdown';
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  try {
+    TN.on('event-countdown-start', 'click', start);
+    TN.on('event-countdown-stop', 'click', function () {
+      stop();
+      TN.clearErr(ERR);
+      var msg = TN.el('event-countdown-msg');
+      if (msg) msg.textContent = 'Countdown stopped.';
+    });
+    window.addEventListener('beforeunload', stop);
+  } catch (e) { /* never throw on load */ }
+})();
+
+</script>
+</body>
+</html>

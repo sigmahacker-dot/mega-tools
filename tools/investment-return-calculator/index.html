@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAGR Calculator — Free Online | ToolNest</title>
+<meta name="description" content="Compute the compound annual growth rate (CAGR) of any investment, or project a future value from a given CAGR.">
+<meta name="keywords" content="CAGR calculator, compound annual growth rate, investment return calculator">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/investment-return-calculator/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="CAGR Calculator — Free Online | ToolNest">
+<meta property="og:description" content="Compute the compound annual growth rate (CAGR) of any investment, or project a future value from a given CAGR.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"CAGR Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/investment-return-calculator/","description":"Compute the compound annual growth rate (CAGR) of any investment, or project a future value from a given CAGR."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is CAGR calculated?","acceptedAnswer":{"@type":"Answer","text":"CAGR = (end value / start value)^(1/years) - 1. It is the constant yearly rate that would grow the start value into the end value over the period."}},{"@type":"Question","name":"What does CAGR actually tell me?","acceptedAnswer":{"@type":"Answer","text":"It smooths real, bumpy returns into a single average rate. Two investments can have the same CAGR with very different year-to-year volatility."}},{"@type":"Question","name":"Can I project a future value from a CAGR?","acceptedAnswer":{"@type":"Answer","text":"Yes — switch to 'Project from CAGR' mode to grow a starting value at any CAGR you enter, for example your historical average."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#finance">Finance &amp; Money</a> &rsaquo; CAGR Calculator</nav>
+  <div class="tool-hero">
+    <h1>CAGR Calculator</h1>
+    <p>Compute the compound annual growth rate (CAGR) of any investment, or project a future value from a given CAGR.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="field">
+    <label for="invest-mode">Mode</label>
+    <select class="select" id="invest-mode">
+      <option value="cagr">Compute CAGR from values</option>
+      <option value="project">Project future value from CAGR</option>
+    </select>
+  </div>
+  <div id="invest-mode-a">
+    <div class="grid2">
+      <div class="field">
+        <label for="invest-start">Start value ($)</label>
+        <input type="number" class="input" id="invest-start" min="0.01" step="any" placeholder="10000">
+      </div>
+      <div class="field">
+        <label for="invest-end">End value ($)</label>
+        <input type="number" class="input" id="invest-end" min="0" step="any" placeholder="19671">
+      </div>
+      <div class="field">
+        <label for="invest-years">Years</label>
+        <input type="number" class="input" id="invest-years" min="0.1" step="any" placeholder="10">
+      </div>
+    </div>
+  </div>
+  <div id="invest-mode-b" class="hidden">
+    <div class="grid2">
+      <div class="field">
+        <label for="invest2-start">Start value ($)</label>
+        <input type="number" class="input" id="invest2-start" min="0.01" step="any" placeholder="10000">
+      </div>
+      <div class="field">
+        <label for="invest2-cagr">CAGR (%)</label>
+        <input type="number" class="input" id="invest2-cagr" step="any" placeholder="7">
+      </div>
+      <div class="field">
+        <label for="invest2-years">Years</label>
+        <input type="number" class="input" id="invest2-years" min="0.1" step="any" placeholder="10">
+      </div>
+    </div>
+  </div>
+  <div class="error" id="investment-return-calculator-error"></div>
+  <div class="result" id="invest-result">
+    <div id="invest-result-a">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="v" id="invest-cagr">–</div><div class="l">CAGR</div></div>
+        <div class="stat-card"><div class="v" id="invest-total-return">–</div><div class="l">Total return</div></div>
+        <div class="stat-card"><div class="v" id="invest-double">–</div><div class="l">Doubling time</div></div>
+      </div>
+    </div>
+    <div id="invest-result-b" class="hidden">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="v" id="invest2-fv">–</div><div class="l">Future value</div></div>
+        <div class="stat-card"><div class="v" id="invest2-gain">–</div><div class="l">Total gain</div></div>
+      </div>
+    </div>
+    <p class="note">CAGR is a smoothed average — it does not show year-to-year volatility.</p>
+  </div>
+</div>
+
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Choose a mode: compute CAGR, or project from a CAGR.</li><li>For CAGR: enter start value, end value and the number of years.</li><li>For projection: enter start value, CAGR % and years.</li><li>Read the CAGR, total return, doubling time — or the projected future value.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>How is CAGR calculated?</summary><p>CAGR = (end value / start value)^(1/years) - 1. It is the constant yearly rate that would grow the start value into the end value over the period.</p></details><details><summary>What does CAGR actually tell me?</summary><p>It smooths real, bumpy returns into a single average rate. Two investments can have the same CAGR with very different year-to-year volatility.</p></details><details><summary>Can I project a future value from a CAGR?</summary><p>Yes — switch to &#39;Project from CAGR&#39; mode to grow a starting value at any CAGR you enter, for example your historical average.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/apr-calculator/" data-cat="finance" data-search="apr calculator solve the true annual percentage rate of a loan by bisection — including upfront fees — and compare it with the nominal rate. apr calculator true apr calculator annual percentage rate calculator loan apr calculator nominal vs effective rate"><span class="fav-btn" data-slug="apr-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💰</span><span class="t-body"><b>APR Calculator</b><small>Solve the true Annual Percentage Rate of a loan by bisection — including upfront fees — and …</small><span class="t-tag">Finance &amp; Money</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/baby-cost-calculator/" data-cat="finance" data-search="baby cost calculator estimate first-year baby costs from editable monthly and one-time line items. baby cost first year baby expenses newborn cost"><span class="fav-btn" data-slug="baby-cost-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💰</span><span class="t-body"><b>Baby Cost Calculator</b><small>Estimate first-year baby costs from editable monthly and one-time line items.</small><span class="t-tag">Finance &amp; Money</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/balloon-payment-calculator/" data-cat="finance" data-search="balloon payment calculator compute the monthly payment on a balloon loan and the lump-sum balloon balance still due at the end of the term. balloon payment calculator balloon loan calculator balloon mortgage calculator balloon balance calculator lump sum loan calculator"><span class="fav-btn" data-slug="balloon-payment-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💰</span><span class="t-body"><b>Balloon Payment Calculator</b><small>Compute the monthly payment on a balloon loan and the lump-sum balloon balance still due at …</small><span class="t-tag">Finance &amp; Money</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/benefits-value-calculator/" data-cat="finance" data-search="benefits value calculator compute total compensation: salary plus health, retirement match and pto value. benefits calculator total compensation job benefits value"><span class="fav-btn" data-slug="benefits-value-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💰</span><span class="t-body"><b>Benefits Value Calculator</b><small>Compute total compensation: salary plus health, retirement match and PTO value.</small><span class="t-tag">Finance &amp; Money</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/break-even-calculator/" data-cat="finance" data-search="break-even calculator find your break-even point in units and revenue from fixed costs, price per unit and variable cost per unit. break even calculator breakeven point calculator break even analysis units to break even business break even calculator"><span class="fav-btn" data-slug="break-even-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💰</span><span class="t-body"><b>Break-Even Calculator</b><small>Find your break-even point in units and revenue from fixed costs, price per unit and variabl…</small><span class="t-tag">Finance &amp; Money</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/budget-50-30-20-calculator/" data-cat="finance" data-search="50/30/20 budget calculator split your take-home pay into needs (50%), wants (30%) and savings (20%), then compare with your actual spending. 50 30 20 budget budget calculator needs wants savings monthly budget planner budget rule calculator"><span class="fav-btn" data-slug="budget-50-30-20-calculator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">💰</span><span class="t-body"><b>50/30/20 Budget Calculator</b><small>Split your take-home pay into needs (50%), wants (30%) and savings (20%), then compare with …</small><span class="t-tag">Finance &amp; Money</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var ERR = 'investment-return-calculator-error';
+  function money(n) {
+    try { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    catch (e) { return '$' + String(Math.round(n * 100) / 100); }
+  }
+  function pct(x, d) {
+    try { return (x * 100).toLocaleString('en-US', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }) + '%'; }
+    catch (e) { return String(Math.round(x * 10000) / 100) + '%'; }
+  }
+  function num(id) {
+    var el = TN.el(id);
+    if (!el) return NaN;
+    return parseFloat(el.value);
+  }
+  function mode() {
+    var el = TN.el('invest-mode');
+    return el ? el.value : 'cagr';
+  }
+  function calc() {
+    if (!TN.el('invest-start')) return;
+    TN.clearErr(ERR);
+    var m = mode();
+    if (m === 'cagr') {
+      TN.show('invest-mode-a'); TN.hide('invest-mode-b');
+      TN.show('invest-result-a'); TN.hide('invest-result-b');
+      var start = num('invest-start'), end = num('invest-end'), years = num('invest-years');
+      if (!(start > 0)) { TN.setErr(ERR, 'Enter a start value greater than 0.'); return; }
+      if (isNaN(end) || end < 0) { TN.setErr(ERR, 'Enter an end value of 0 or more.'); return; }
+      if (!(years > 0 && years <= 200)) { TN.setErr(ERR, 'Enter a period between 0 and 200 years.'); return; }
+      var cagr = Math.pow(end / start, 1 / years) - 1;
+      var totalRet = (end - start) / start;
+      TN.el('invest-cagr').textContent = pct(cagr);
+      TN.el('invest-total-return').textContent = pct(totalRet);
+      TN.el('invest-double').textContent = cagr > 0 ? (Math.log(2) / Math.log(1 + cagr)).toFixed(1) + ' years' : '–';
+    } else {
+      TN.hide('invest-mode-a'); TN.show('invest-mode-b');
+      TN.hide('invest-result-a'); TN.show('invest-result-b');
+      var s2 = num('invest2-start'), c2 = num('invest2-cagr'), y2 = num('invest2-years');
+      if (!(s2 > 0)) { TN.setErr(ERR, 'Enter a start value greater than 0.'); return; }
+      if (isNaN(c2) || c2 <= -100) { TN.setErr(ERR, 'Enter a CAGR greater than -100%.'); return; }
+      if (!(y2 > 0 && y2 <= 200)) { TN.setErr(ERR, 'Enter a period between 0 and 200 years.'); return; }
+      var fv = s2 * Math.pow(1 + c2 / 100, y2);
+      TN.el('invest2-fv').textContent = money(fv);
+      TN.el('invest2-gain').textContent = money(fv - s2);
+    }
+  }
+  try {
+    TN.on('invest-mode', 'change', calc);
+    ['invest-start', 'invest-end', 'invest-years', 'invest2-start', 'invest2-cagr', 'invest2-years'].forEach(function (id) {
+      TN.on(id, 'input', calc);
+    });
+    calc();
+  } catch (e) { /* never throw on load */ }
+})();
+
+</script>
+</body>
+</html>
