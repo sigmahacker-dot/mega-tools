@@ -101,7 +101,7 @@ const toolCard = t => {
   const cat = catById[t.category];
   const icon = cat ? cat.icon : '🔧';
   const d = t.description.length > 92 ? t.description.slice(0, 92) + '…' : t.description;
-  return `<a class="tool-link" href="${toolUrl(t)}" data-cat="${t.category}" data-search="${esc((t.title + ' ' + t.description + ' ' + (t.keywords || []).join(' ')).toLowerCase())}"><span class="fav-btn" data-slug="${t.slug}" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">${icon}</span><span class="t-body"><b>${esc(t.title)}</b><small>${esc(d)}</small><span class="t-tag">${esc(cat ? cat.name : t.category)}</span></span><span class="t-arrow">→</span></a>`;
+  return `<a class="tool-link rv" href="${toolUrl(t)}" data-cat="${t.category}" data-search="${esc((t.title + ' ' + t.description + ' ' + (t.keywords || []).join(' ')).toLowerCase())}"><span class="fav-btn" data-slug="${t.slug}" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">${icon}</span><span class="t-body"><b>${esc(t.title)}</b><small>${esc(d)}</small><span class="t-tag">${esc(cat ? cat.name : t.category)}</span></span><span class="t-arrow">→</span></a>`;
 };
 
 /* Curated Popular Tools (all slugs must exist) */
@@ -165,14 +165,14 @@ const catSections = CATEGORIES.map(c => {
   const ts = tools.filter(t => t.category === c.id);
   if (!ts.length) return '';
   return `<section class="section cat-sec" id="${c.id}" data-cat-section="${c.id}">
-    <div class="sec-head"><h2>${c.icon} ${esc(c.name)}</h2><span class="sec-count">${ts.length} tools</span></div>
+    <div class="sec-head rv"><h2>${c.icon} ${esc(c.name)}</h2><span class="sec-count">${ts.length} tools</span></div>
     <p class="sec-sub">${esc(c.blurb)}</p>
     <div class="tool-grid">${ts.map(toolCard).join('')}</div>
   </section>`;
 }).join('\n');
 const catCards = CATEGORIES.map(c => {
   const n = tools.filter(t => t.category === c.id).length;
-  return `<a class="cat-card" href="#${c.id}" data-chip-cat="${c.id}"><span class="cicon">${c.icon}</span><b>${esc(c.name)}</b><small>${n} tools</small></a>`;
+  return `<a class="cat-card rv" href="#${c.id}" data-chip-cat="${c.id}"><span class="cicon">${c.icon}</span><b>${esc(c.name)}</b><small>${n} tools</small></a>`;
 }).join('');
 const chipsHtml = [`<button type="button" class="fchip on" data-filter="all">All Tools</button>`,
   `<button type="button" class="fchip" data-filter="favorites">★ Favorites</button>`,
@@ -197,7 +197,8 @@ const homeHtml = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<script>document.documentElement.classList.add('anim');setTimeout(function(){if(!window.__tnAnim)document.documentElement.classList.remove('anim')},2500)</script>
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
 </head>
 <body>
@@ -228,7 +229,7 @@ const homeHtml = `<!DOCTYPE html>
     </div>
     <p class="search-hint">Press <kbd>/</kbd> to search · tap ☆ on any tool to save it to Favorites</p>
     <div class="trust"><span>Free forever</span><span>No sign-up</span><span>Files stay on your device</span><span>Works on any phone</span></div>
-    <div class="hero-stats"><span><b>${tools.length}</b> tools</span><span><b>${CATEGORIES.length}</b> categories</span><span><b>100%</b> free</span></div>
+    <div class="hero-stats"><span><b data-count="${tools.length}">${tools.length}</b> tools</span><span><b data-count="${CATEGORIES.length}">${CATEGORIES.length}</b> categories</span><span><b data-count="100" data-suffix="%">100%</b> free</span></div>
     <div class="filter-chips" id="filterChips">${chipsHtml}</div>
   </div>
 </section>
@@ -238,32 +239,32 @@ const homeHtml = `<!DOCTYPE html>
 
 <main class="container">
   <div id="searchResults" class="section hidden">
-    <h2>🔍 Search results</h2>
+    <h2 class="rv">🔍 Search results</h2>
     <p class="sec-sub" id="searchCount"></p>
     <div class="tool-grid" id="searchGrid"></div>
   </div>
 
   <section class="section" id="popular">
-    <div class="sec-head"><h2>⭐ Popular Tools</h2><span class="sec-count">hand-picked</span></div>
+    <div class="sec-head rv"><h2>⭐ Popular Tools</h2><span class="sec-count">hand-picked</span></div>
     <p class="sec-sub">The tools people open every day.</p>
     <div class="tool-grid">${popularCards}</div>
   </section>
 
   <section class="section hidden" id="recentSec">
-    <div class="sec-head"><h2>↻ Recently Used</h2></div>
+    <div class="sec-head rv"><h2>↻ Recently Used</h2></div>
     <p class="sec-sub">Your latest tools on this device.</p>
     <div class="tool-grid" id="recentGrid"></div>
   </section>
 
   <section class="section hidden" id="favSec">
-    <div class="sec-head"><h2>★ Your Favorites</h2></div>
+    <div class="sec-head rv"><h2>★ Your Favorites</h2></div>
     <p class="sec-sub">Starred by you — saved on this device, no account needed.</p>
     <div class="tool-grid" id="favGrid"></div>
     <p class="muted hidden" id="favEmpty">No favorites yet. Tap the ☆ star on any tool card to pin it here.</p>
   </section>
 
   <section class="section" id="categories">
-    <h2>🗂️ Browse by category</h2>
+    <h2 class="rv">🗂️ Browse by category</h2>
     <p class="sec-sub">Pick a category to filter the tools below.</p>
     <div class="cat-grid">${catCards}</div>
   </section>
@@ -271,7 +272,7 @@ const homeHtml = `<!DOCTYPE html>
   <div id="all-tools">${catSections}</div>
 
   <section class="section">
-    <div class="info-card">
+    <div class="info-card rv">
       <h2>Why ${SITE_NAME}?</h2>
       <ul>
         <li><b>Genuinely free</b> — every tool works without accounts, trials or watermarks.</li>
@@ -289,11 +290,11 @@ const homeHtml = `<!DOCTYPE html>
 <footer class="site-footer">
   <div class="container">
     <div class="f-grid">
-      <div>
+      <div class="rv">
         <span class="brandline"><span class="logo-mark">T</span> ${SITE_NAME}</span>
         <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
       </div>
-      <div>
+      <div class="rv">
         <h4>Popular</h4>
         <a href="/tools/qr-code-generator/">QR Code Generator</a>
         <a href="/tools/background-remover/">Background Remover</a>
@@ -301,15 +302,15 @@ const homeHtml = `<!DOCTYPE html>
         <a href="/tools/word-counter/">Word Counter</a>
         <a href="/tools/prayer-times/">Prayer Times</a>
       </div>
-      <div>
+      <div class="rv">
         <h4>Categories</h4>
         ${footCats1}
       </div>
-      <div>
+      <div class="rv">
         <h4>More categories</h4>
         ${footCats2}
       </div>
-      <div>
+      <div class="rv">
         <h4>Site</h4>
         <a href="/">Home</a>
         <a href="#all-tools">All Tools</a>
@@ -320,7 +321,7 @@ const homeHtml = `<!DOCTYPE html>
   </div>
 </footer>
 
-<script src="/assets/site.js?v=6"></script>
+<script src="/assets/site.js?v=7"></script>
 <script>
 const TOOLS = ${JSON.stringify(toolsIndex).replace(/</g, '\\u003c')};
 const ICONS = ${JSON.stringify(Object.fromEntries(CATEGORIES.map(c => [c.id, c.icon])))};
@@ -346,7 +347,7 @@ const CATNAMES = ${JSON.stringify(Object.fromEntries(CATEGORIES.map(c => [c.id, 
   function card(t){
     const fav = window.TN && TN.isFav ? TN.isFav(t.slug) : false;
     const d = t.desc.length > 92 ? t.desc.slice(0,92) + '…' : t.desc;
-    return '<a class="tool-link" href="/tools/'+t.slug+'/" data-cat="'+t.cat+'"><span class="fav-btn'+(fav?' faved':'')+'" data-slug="'+t.slug+'" role="button" aria-label="Toggle favorite">'+(fav?'★':'☆')+'</span><span class="t-ico">'+(ICONS[t.cat]||'🔧')+'</span><span class="t-body"><b>'+escH(t.title)+'</b><small>'+escH(d)+'</small><span class="t-tag">'+escH(CATNAMES[t.cat]||t.cat)+'</span></span><span class="t-arrow">→</span></a>';
+    return '<a class="tool-link rv" href="/tools/'+t.slug+'/" data-cat="'+t.cat+'"><span class="fav-btn'+(fav?' faved':'')+'" data-slug="'+t.slug+'" role="button" aria-label="Toggle favorite">'+(fav?'★':'☆')+'</span><span class="t-ico">'+(ICONS[t.cat]||'🔧')+'</span><span class="t-body"><b>'+escH(t.title)+'</b><small>'+escH(d)+'</small><span class="t-tag">'+escH(CATNAMES[t.cat]||t.cat)+'</span></span><span class="t-arrow">→</span></a>';
   }
   function renderRecent(){
     const slugs = window.TN && TN.recent ? TN.recent() : [];

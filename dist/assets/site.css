@@ -285,3 +285,55 @@ mark{background:rgba(0,230,118,.3);color:#fff;border-radius:3px;padding:0 2px}
 .nav-search input::placeholder{color:var(--muted2)}
 .nav-search input:focus{width:210px;border-color:var(--lime)}
 @media(max-width:820px){.nav-search{display:none}}
+
+/* ---------- animations (bencho-style micro-interactions) ----------
+   Transform/opacity ONLY — safe on low-end Android. Pre-reveal hidden
+   states exist ONLY under html.anim (added by JS), so no-JS / failed-JS
+   and SEO crawlers always see full content. */
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+html.anim body{animation:pageIn .45s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+html.anim .hero-badge{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .05s both}
+html.anim .hero h1{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .16s both}
+html.anim .hero p{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .27s both}
+html.anim .search-wrap{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .38s both}
+html.anim .hero .search-hint{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .48s both}
+html.anim .hero .trust{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .56s both}
+html.anim .hero-stats{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .64s both}
+html.anim .filter-chips{animation:riseIn .65s cubic-bezier(.22,.61,.36,1) .74s both}
+html.anim .tool-hero{animation:riseIn .55s cubic-bezier(.22,.61,.36,1) .05s both}
+
+/* scroll reveal — position-aware: JS adds .in when the element's top
+   crosses ~95% of the viewport (never a global reveal-all) */
+html.anim .rv{opacity:0;transform:translateY(24px)}
+html.anim .rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rvd,0ms)}
+
+/* logo glow pulse — expanding ring (transform/opacity, static shadow) */
+.logo-mark{position:relative}
+.logo-mark::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(0,230,118,.55);opacity:0;pointer-events:none;animation:logoPulse 2.8s ease-out infinite}
+@keyframes logoPulse{0%{opacity:.75;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
+
+/* card icon pop + mobile tap feedback */
+.t-ico{transition:transform .25s ease}
+.tool-link:hover .t-ico{transform:scale(1.1) rotate(-4deg)}
+.cat-card .cicon{transition:transform .25s ease}
+.cat-card:hover .cicon{transform:scale(1.15) translateY(-2px)}
+@media(hover:none){.tool-link:active{transform:scale(.985)}.cat-card:active{transform:scale(.97)}}
+
+/* primary button shine sweep */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-230%) skewX(-18deg);transition:transform .6s ease;pointer-events:none}
+.btn-primary:hover::after{transform:translateX(330%) skewX(-18deg)}
+
+/* menu open/close polish */
+.menu-panel{transform-origin:top right}
+.menu-panel.open{animation:menuIn .22s cubic-bezier(.22,.61,.36,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: reduce){
+  html.anim body,html.anim .hero-badge,html.anim .hero h1,html.anim .hero p,html.anim .search-wrap,html.anim .hero .search-hint,html.anim .hero .trust,html.anim .hero-stats,html.anim .filter-chips,html.anim .tool-hero{animation:none}
+  html.anim .rv{opacity:1;transform:none;transition:none}
+  .logo-mark::after{animation:none}
+  .btn-primary::after{display:none}
+  .t-ico,.cat-card .cicon{transition:none}
+}
