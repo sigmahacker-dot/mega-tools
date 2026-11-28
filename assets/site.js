@@ -201,4 +201,86 @@
   window.TN.recent = function(){ return lsGet('tn-recent', []); };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintStars);
   else paintStars();
+
+  /* ---------- animations: position-aware scroll reveal + stat counters ----------
+     Reveal fires per element when its top crosses ~95% of the viewport
+     (IntersectionObserver rootMargin trims the bottom 5%) — never a
+     global reveal-all. If anything here fails, the safety timer in the
+     page <head> removes html.anim so content can never stay hidden. */
+  (function(){
+    document.documentElement.classList.add('anim');
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var rvEls = TN.qsa('.rv');
+    function reveal(el){
+      el.classList.add('in');
+      /* after the reveal transition, drop .rv so base hover transitions
+         and delays are fully back in charge */
+      setTimeout(function(){ el.classList.remove('rv'); }, 1000);
+    }
+    if(reduced || !('IntersectionObserver' in window)){
+      rvEls.forEach(reveal);
+    }else{
+      /* stagger by index within each parent group (cards in a grid) */
+      var counts = new Map();
+      rvEls.forEach(function(el){
+        var p = el.parentElement;
+        if(!p) return;
+        var i = counts.get(p) || 0;
+        counts.set(p, i + 1);
+        el.style.setProperty('--rvd', Math.min(i, 8) * 60 + 'ms');
+      });
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ reveal(en.target); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+      rvEls.forEach(function(el){ io.observe(el); });
+      /* cards rendered later (search / favorites / recent grids) */
+      if('MutationObserver' in window && document.body){
+        var mo = new MutationObserver(function(muts){
+          muts.forEach(function(m){
+            Array.prototype.forEach.call(m.addedNodes, function(n){
+              if(n.nodeType !== 1) return;
+              var list = [];
+              if(n.classList && n.classList.contains('rv')) list.push(n);
+              if(n.querySelectorAll) list = list.concat(TN.qsa('.rv', n));
+              list.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+            });
+          });
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+      }
+    }
+    window.__tnAnim = true;
+
+    /* animated hero stat counters — count up when visible */
+    var counters = TN.qsa('[data-count]');
+    function runCounter(el){
+      var target = parseFloat(el.getAttribute('data-count')) || 0;
+      var suffix = el.getAttribute('data-suffix') || '';
+      if(reduced){ el.textContent = target + suffix; return; }
+      var dur = 1300, t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if(counters.length){
+      if(reduced || !('IntersectionObserver' in window)){
+        counters.forEach(runCounter);
+      }else{
+        counters.forEach(function(el){ el.textContent = '0' + (el.getAttribute('data-suffix') || ''); });
+        var cio = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){ runCounter(en.target); cio.unobserve(en.target); }
+          });
+        }, { threshold: 0.4 });
+        counters.forEach(function(el){ cio.observe(el); });
+      }
+    }
+  })();
 })();
