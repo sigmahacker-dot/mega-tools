@@ -138,4 +138,67 @@
       if(e.target.closest('a')) close();
     });
   })();
+
+  /* ---------- favorites + recently used (localStorage) ---------- */
+  function lsGet(key, dflt){
+    try{ var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? dflt : v; }catch(e){ return dflt; }
+  }
+  function lsSet(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} }
+  function favs(){ return lsGet('tn-favs', []); }
+  function isFav(slug){ return favs().indexOf(slug) !== -1; }
+  function toggleFav(slug){
+    var f = favs(); var i = f.indexOf(slug);
+    if(i === -1) f.push(slug); else f.splice(i, 1);
+    lsSet('tn-favs', f);
+    return i === -1;
+  }
+  function currentSlug(){
+    var m = location.pathname.match(/\/tools\/([a-z0-9-]+)\//);
+    return m ? m[1] : null;
+  }
+  function paintStars(){
+    var f = favs();
+    TN.qsa('.fav-btn').forEach(function(b){
+      var on = f.indexOf(b.getAttribute('data-slug')) !== -1;
+      b.classList.toggle('faved', on);
+      b.textContent = on ? '★' : '☆';
+      b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites');
+    });
+    TN.qsa('.fav-toggle').forEach(function(b){
+      var slug = b.getAttribute('data-slug') || currentSlug();
+      var on = slug && f.indexOf(slug) !== -1;
+      b.classList.toggle('faved', !!on);
+      b.innerHTML = (on ? '★' : '☆') + (on ? ' Saved to favorites' : ' Add to favorites');
+    });
+  }
+  /* star buttons on tool cards (event delegation — cards are links, so stop navigation) */
+  document.addEventListener('click', function(e){
+    var star = e.target.closest ? e.target.closest('.fav-btn') : null;
+    if(star){
+      e.preventDefault(); e.stopPropagation();
+      toggleFav(star.getAttribute('data-slug'));
+      paintStars();
+      document.dispatchEvent(new CustomEvent('tn-favs-changed'));
+      return;
+    }
+    var tog = e.target.closest ? e.target.closest('.fav-toggle') : null;
+    if(tog){
+      var slug = tog.getAttribute('data-slug') || currentSlug();
+      if(slug){ toggleFav(slug); paintStars(); document.dispatchEvent(new CustomEvent('tn-favs-changed')); }
+    }
+  });
+  /* record this tool in Recently Used */
+  (function(){
+    var slug = currentSlug();
+    if(!slug) return;
+    var r = lsGet('tn-recent', []).filter(function(s){ return s !== slug; });
+    r.unshift(slug);
+    lsSet('tn-recent', r.slice(0, 8));
+  })();
+  window.TN.favs = favs;
+  window.TN.isFav = isFav;
+  window.TN.toggleFav = toggleFav;
+  window.TN.recent = function(){ return lsGet('tn-recent', []); };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintStars);
+  else paintStars();
 })();

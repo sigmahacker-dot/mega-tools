@@ -1,0 +1,29 @@
+<div class="tool-card">
+  <div class="field">
+    <label for="cnic-photo-maker-file">Your photo</label>
+    <input type="file" class="input" id="cnic-photo-maker-file" accept="image/*">
+  </div>
+  <canvas class="preview hidden" id="cnic-photo-maker-canvas" width="700" height="700" style="touch-action:none;cursor:grab"></canvas>
+  <p class="muted">Drag the photo to position the face. Use the zoom slider to fill the frame — head and shoulders should be inside.</p>
+  <div class="grid2">
+    <div class="field">
+      <label for="cnic-photo-maker-zoom">Zoom</label>
+      <input type="range" id="cnic-photo-maker-zoom" min="1" max="3" step="0.01" value="1">
+    </div>
+    <div class="field">
+      <label for="cnic-photo-maker-bg">Background</label>
+      <select class="select" id="cnic-photo-maker-bg">
+        <option value="#ffffff">White</option>
+        <option value="#e7f0fe">Light blue</option>
+        <option value="#dfe3e6">Light grey</option>
+        <option value="keep">Keep original background</option>
+      </select>
+    </div>
+  </div>
+  <div class="error" id="cnic-photo-maker-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="cnic-photo-maker-dl" type="button" disabled>Download photo (2×2 in)</button>
+    <button class="btn btn-outline" id="cnic-photo-maker-sheet" type="button" disabled>Download print sheet (4×6 in, 6 copies)</button>
+  </div>
+  <p class="note">Your photo is processed entirely on your device — it is never uploaded. Print the sheet on photo paper at 100% scale for exact-size copies.</p>
+</div>

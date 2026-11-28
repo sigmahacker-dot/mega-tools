@@ -1,0 +1,38 @@
+<div class="tool-card">
+  <div class="tabs">
+    <button class="tab-btn active" id="signature-maker-tab-draw" type="button">✍️ Draw signature</button>
+    <button class="tab-btn" id="signature-maker-tab-type" type="button">⌨️ Type signature</button>
+  </div>
+  <div id="signature-maker-drawpane">
+    <canvas class="preview" id="signature-maker-pad" width="720" height="260" style="background:#fff;touch-action:none;cursor:crosshair"></canvas>
+    <div class="grid2">
+      <div class="field"><label for="signature-maker-color">Pen colour</label>
+        <select class="select" id="signature-maker-color"><option value="#1a1a8e">Blue ink</option><option value="#111111">Black ink</option><option value="#8e1a1a">Red ink</option></select></div>
+      <div class="field"><label for="signature-maker-width">Pen width</label>
+        <input type="range" id="signature-maker-width" min="1" max="8" step="0.5" value="2.5"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline btn-sm" id="signature-maker-undo" type="button">Undo stroke</button>
+      <button class="btn btn-outline btn-sm" id="signature-maker-clear" type="button">Clear</button>
+    </div>
+  </div>
+  <div id="signature-maker-typepane" class="hidden">
+    <div class="grid2">
+      <div class="field"><label for="signature-maker-name">Your name</label><input type="text" class="input" id="signature-maker-name" placeholder="e.g. Muhammad Ali"></div>
+      <div class="field"><label for="signature-maker-font">Style</label>
+        <select class="select" id="signature-maker-font">
+          <option value="'Segoe Script','Brush Script MT',cursive">Classic script</option>
+          <option value="'Lucida Handwriting','Apple Chancery',cursive">Elegant hand</option>
+          <option value="'Brush Script MT',cursive">Brush style</option>
+          <option value="'Comic Sans MS','Comic Sans',cursive">Casual</option>
+        </select></div>
+    </div>
+    <div class="field"><label for="signature-maker-tsize">Size</label><input type="range" id="signature-maker-tsize" min="30" max="110" value="64"></div>
+    <canvas class="preview" id="signature-maker-tcanvas" width="720" height="260"></canvas>
+  </div>
+  <div class="error" id="signature-maker-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="signature-maker-dl" type="button">Download signature (transparent PNG)</button>
+  </div>
+  <p class="note">The PNG has a transparent background, trimmed tight to the ink — paste it onto PDFs, Word documents and forms. Your signature never leaves your device.</p>
+</div>

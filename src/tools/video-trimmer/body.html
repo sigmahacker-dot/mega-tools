@@ -1,0 +1,20 @@
+<div class="tool-card">
+  <div class="field">
+    <label for="video-trimmer-file">Video file</label>
+    <input type="file" class="input" id="video-trimmer-file" accept="video/*">
+  </div>
+  <video class="preview-img hidden" id="video-trimmer-video" controls playsinline style="width:100%"></video>
+  <p class="muted" id="video-trimmer-meta"></p>
+  <div class="grid2">
+    <div class="field"><label for="video-trimmer-start">Start time (seconds)</label><input type="number" class="input" id="video-trimmer-start" min="0" step="0.1" value="0"></div>
+    <div class="field"><label for="video-trimmer-end">End time (seconds)</label><input type="number" class="input" id="video-trimmer-end" min="0" step="0.1" value="0"></div>
+  </div>
+  <div class="error" id="video-trimmer-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline" id="video-trimmer-preview" type="button" disabled>▶ Preview segment</button>
+    <button class="btn btn-primary" id="video-trimmer-export" type="button" disabled>✂️ Export trimmed video</button>
+  </div>
+  <p class="muted" id="video-trimmer-status"></p>
+  <div class="progress hidden" id="video-trimmer-progress"><div id="video-trimmer-bar"></div></div>
+  <p class="note">Trimming happens in real time on your device (a 30-second segment takes about 30 seconds) and exports a WebM file that plays everywhere. Your video is never uploaded.</p>
+</div>

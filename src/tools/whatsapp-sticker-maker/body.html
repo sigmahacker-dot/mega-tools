@@ -1,0 +1,27 @@
+<div class="tool-card">
+  <div class="field">
+    <label for="whatsapp-sticker-maker-file">Sticker image</label>
+    <input type="file" class="input" id="whatsapp-sticker-maker-file" accept="image/*">
+  </div>
+  <canvas class="preview hidden" id="whatsapp-sticker-maker-canvas" width="512" height="512"></canvas>
+  <div class="grid2">
+    <div class="field">
+      <label for="whatsapp-sticker-maker-pad">Padding <span class="hint">(space around the image)</span></label>
+      <input type="range" id="whatsapp-sticker-maker-pad" min="0" max="110" step="1" value="24">
+    </div>
+    <div class="field">
+      <label for="whatsapp-sticker-maker-bg">Background</label>
+      <select class="select" id="whatsapp-sticker-maker-bg">
+        <option value="transparent">Transparent (recommended)</option>
+        <option value="#ffffff">White</option>
+        <option value="#000000">Black</option>
+      </select>
+    </div>
+  </div>
+  <label class="checkbox-row"><input type="checkbox" id="whatsapp-sticker-maker-round"> Rounded corners</label>
+  <div class="error" id="whatsapp-sticker-maker-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="whatsapp-sticker-maker-dl" type="button" disabled>Download sticker (.webp)</button>
+  </div>
+  <p class="note">Output follows the official WhatsApp sticker spec: 512×512 WebP. To use it, send the file to any sticker-import app, or open WhatsApp Web, start a chat, click the sticker icon and choose "Create" with this file.</p>
+</div>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to Text (OCR) — Free Online | ToolNest</title>
+<meta name="description" content="Extract editable text from photos, screenshots and scanned images with real OCR in your browser. Supports English, Urdu and Arabic. Free, private — your image never leaves your device.">
+<meta name="keywords" content="image to text, ocr online free, photo to text converter, extract text from image, urdu ocr">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/image-to-text-ocr/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Image to Text (OCR) — Free Online | ToolNest">
+<meta property="og:description" content="Extract editable text from photos, screenshots and scanned images with real OCR in your browser. Supports English, Urdu and Arabic. Free, private — your image never leaves your device.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image to Text (OCR)","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/image-to-text-ocr/","description":"Extract editable text from photos, screenshots and scanned images with real OCR in your browser. Supports English, Urdu and Arabic. Free, private — your image never leaves your device."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"English, Urdu, English+Urdu mixed, and Arabic. Clear printed text works best."}},{"@type":"Question","name":"Is my image uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The Tesseract OCR engine runs inside your browser; only the engine files are downloaded, never your image."}},{"@type":"Question","name":"Why is some text wrong?","acceptedAnswer":{"@type":"Answer","text":"OCR accuracy depends on image quality — straight, sharp, high-contrast images at good resolution give near-perfect results."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#image">Image Tools</a> &rsaquo; Image to Text (OCR)</nav>
+  <div class="tool-hero">
+    <h1>Image to Text (OCR)</h1>
+    <p>Extract editable text from photos, screenshots and scanned images with real OCR in your browser. Supports English, Urdu and Arabic. Free, private — your image never leaves your device.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="field">
+    <label for="image-to-text-ocr-file">Image with text</label>
+    <input type="file" class="input" id="image-to-text-ocr-file" accept="image/*">
+  </div>
+  <img class="preview-img hidden" id="image-to-text-ocr-preview" alt="Uploaded image preview">
+  <div class="field">
+    <label for="image-to-text-ocr-lang">Text language</label>
+    <select class="select" id="image-to-text-ocr-lang">
+      <option value="eng">English</option>
+      <option value="urd">Urdu</option>
+      <option value="eng+urd">English + Urdu</option>
+      <option value="ara">Arabic</option>
+    </select>
+  </div>
+  <div class="error" id="image-to-text-ocr-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="image-to-text-ocr-go" type="button" disabled>Extract text</button>
+  </div>
+  <p class="muted" id="image-to-text-ocr-status"></p>
+  <div class="progress hidden" id="image-to-text-ocr-progress"><div id="image-to-text-ocr-bar"></div></div>
+  <div class="field">
+    <label for="image-to-text-ocr-out">Extracted text</label>
+    <textarea class="textarea" id="image-to-text-ocr-out" rows="9" placeholder="Recognized text will appear here…"></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline" id="image-to-text-ocr-copy" type="button">Copy text</button>
+    <button class="btn btn-outline" id="image-to-text-ocr-dl" type="button">Download .txt</button>
+  </div>
+  <p class="note">OCR runs in your browser with the Tesseract engine (loaded on demand). Clear, straight, high-contrast images give the best results. Your image is never uploaded.</p>
+</div>
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Upload an image that contains text.</li><li>Choose the text language (English, Urdu, both, or Arabic).</li><li>Click &quot;Extract text&quot; and copy or download the recognized text.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>Which languages are supported?</summary><p>English, Urdu, English+Urdu mixed, and Arabic. Clear printed text works best.</p></details><details><summary>Is my image uploaded to a server?</summary><p>No. The Tesseract OCR engine runs inside your browser; only the engine files are downloaded, never your image.</p></details><details><summary>Why is some text wrong?</summary><p>OCR accuracy depends on image quality — straight, sharp, high-contrast images at good resolution give near-perfect results.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/app-icon-resizer/" data-cat="image" data-search="app icon resizer generate every common app icon size from one image — 16, 32, 48, 180, 192 and 512 px — with instant preview and one-click png downloads. app icon resizer icon generator favicon sizes pwa icon apple touch icon generator"><span class="fav-btn" data-slug="app-icon-resizer" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>App Icon Resizer</b><small>Generate every common app icon size from one image — 16, 32, 48, 180, 192 and 512 px — with …</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/background-remover/" data-cat="image" data-search="background remover remove the background from any photo with real on-device ai and download a transparent png. free, private and unlimited — no sign-up needed. background remover remove image background transparent png maker"><span class="fav-btn" data-slug="background-remover" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Background Remover</b><small>Remove the background from any photo with real on-device AI and download a transparent PNG. …</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/before-after-slider-maker/" data-cat="image" data-search="before/after slider maker upload two photos and get a standalone before/after comparison slider as an html file. before after slider image comparison slider photo compare html before after html"><span class="fav-btn" data-slug="before-after-slider-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Before/After Slider Maker</b><small>Upload two photos and get a standalone before/after comparison slider as an HTML file.</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/business-card-maker/" data-cat="image" data-search="business card maker design a business card front (1050×600): your name, role and contact details, color themes, live preview, and a png download. business card maker business card design business card png visiting card maker card designer"><span class="fav-btn" data-slug="business-card-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Business Card Maker</b><small>Design a business card front (1050×600): your name, role and contact details, color themes, …</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/certificate-maker/" data-cat="image" data-search="certificate maker design printable certificates: recipient name, course title, date and signature line, live preview, and a high-res png download. certificate maker certificate generator certificate png award certificate maker printable certificate"><span class="fav-btn" data-slug="certificate-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>Certificate Maker</b><small>Design printable certificates: recipient name, course title, date and signature line, live p…</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/cnic-photo-maker/" data-cat="image" data-search="cnic photo maker create a nadra-style cnic photo (2×2 inch, white background, 300 dpi) from any picture. drag and zoom to frame your face, then download a print-ready photo or a 4×6 sheet of 6 copies. cnic photo maker nadra photo size cnic photo editor 2x2 photo maker pakistan"><span class="fav-btn" data-slug="cnic-photo-maker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🖼️</span><span class="t-body"><b>CNIC Photo Maker</b><small>Create a NADRA-style CNIC photo (2×2 inch, white background, 300 DPI) from any picture. Drag…</small><span class="t-tag">Image Tools</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var SLUG = 'image-to-text-ocr';
+  var ERR = SLUG + '-error';
+  var TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  var imgUrl = null, busy = false;
+  function setStatus(t) { var s = TN.el(SLUG + '-status'); if (s) s.textContent = t || ''; }
+  function setProg(p) {
+    var bar = TN.el(SLUG + '-bar');
+    if (bar) bar.style.width = Math.round(p * 100) + '%';
+    var w = TN.el(SLUG + '-progress');
+    if (w) w.classList.toggle('hidden', !(p > 0 && p < 1));
+  }
+  function loadTesseract() {
+    return new Promise(function (res, rej) {
+      if (typeof Tesseract !== 'undefined') { res(); return; }
+      var s = document.createElement('script');
+      s.src = TESS_URL;
+      s.onload = function () { typeof Tesseract !== 'undefined' ? res() : rej(new Error('unavailable')); };
+      s.onerror = function () { rej(new Error('load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  TN.on(SLUG + '-file', 'change', function () {
+    var f = TN.el(SLUG + '-file').files && TN.el(SLUG + '-file').files[0];
+    var btn = TN.el(SLUG + '-go');
+    if (!f) { if (btn) btn.disabled = true; return; }
+    TN.clearErr(ERR);
+    TN.readAsDataURL(f).then(function (u) {
+      imgUrl = u;
+      var p = TN.el(SLUG + '-preview');
+      if (p) { p.src = u; TN.show(p); }
+      if (btn) btn.disabled = false;
+      setStatus('Image ready: ' + f.name);
+    }).catch(function () { TN.setErr(ERR, 'Could not read that file.'); });
+  });
+  TN.on(SLUG + '-go', 'click', function () {
+    if (busy || !imgUrl) return;
+    TN.clearErr(ERR);
+    busy = true;
+    var btn = TN.el(SLUG + '-go');
+    if (btn) btn.disabled = true;
+    setStatus('Loading OCR engine…');
+    loadTesseract().then(function () {
+      var lang = (TN.el(SLUG + '-lang') || {}).value || 'eng';
+      setStatus('Recognizing text…');
+      if (typeof Tesseract.createWorker === 'function') {
+        return Tesseract.createWorker(lang, 1, {
+          logger: function (m) {
+            if (m && m.status === 'recognizing text') setProg(m.progress || 0);
+          }
+        }).then(function (worker) {
+          return worker.recognize(imgUrl).then(function (r) {
+            return worker.terminate().then(function () { return r; });
+          });
+        });
+      }
+      return Tesseract.recognize(imgUrl, lang, {
+        logger: function (m) { if (m && m.status === 'recognizing text') setProg(m.progress || 0); }
+      });
+    }).then(function (r) {
+      var text = (r && r.data && r.data.text || '').trim();
+      var out = TN.el(SLUG + '-out');
+      if (out) out.value = text;
+      setProg(0);
+      setStatus(text ? 'Done — text extracted.' : 'No readable text was found in this image.');
+      if (!text) TN.setErr(ERR, 'No text could be recognized. Try a clearer, higher-resolution image.');
+    }).catch(function () {
+      setProg(0);
+      setStatus('');
+      TN.setErr(ERR, 'OCR failed — the engine could not be loaded or the image is unreadable. Check your connection and try again.');
+    }).then(function () {
+      busy = false;
+      if (btn) btn.disabled = false;
+    });
+  });
+  TN.on(SLUG + '-copy', 'click', function () {
+    var o = TN.el(SLUG + '-out');
+    if (o && o.value) TN.copy(o.value);
+  });
+  TN.on(SLUG + '-dl', 'click', function () {
+    var o = TN.el(SLUG + '-out');
+    if (o && o.value) TN.downloadText(o.value, 'extracted-text.txt');
+  });
+})();
+</script>
+</body>
+</html>

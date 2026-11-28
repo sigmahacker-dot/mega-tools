@@ -1,0 +1,31 @@
+<div class="tool-card">
+  <div class="field">
+    <label for="image-to-text-ocr-file">Image with text</label>
+    <input type="file" class="input" id="image-to-text-ocr-file" accept="image/*">
+  </div>
+  <img class="preview-img hidden" id="image-to-text-ocr-preview" alt="Uploaded image preview">
+  <div class="field">
+    <label for="image-to-text-ocr-lang">Text language</label>
+    <select class="select" id="image-to-text-ocr-lang">
+      <option value="eng">English</option>
+      <option value="urd">Urdu</option>
+      <option value="eng+urd">English + Urdu</option>
+      <option value="ara">Arabic</option>
+    </select>
+  </div>
+  <div class="error" id="image-to-text-ocr-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="image-to-text-ocr-go" type="button" disabled>Extract text</button>
+  </div>
+  <p class="muted" id="image-to-text-ocr-status"></p>
+  <div class="progress hidden" id="image-to-text-ocr-progress"><div id="image-to-text-ocr-bar"></div></div>
+  <div class="field">
+    <label for="image-to-text-ocr-out">Extracted text</label>
+    <textarea class="textarea" id="image-to-text-ocr-out" rows="9" placeholder="Recognized text will appear here…"></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-outline" id="image-to-text-ocr-copy" type="button">Copy text</button>
+    <button class="btn btn-outline" id="image-to-text-ocr-dl" type="button">Download .txt</button>
+  </div>
+  <p class="note">OCR runs in your browser with the Tesseract engine (loaded on demand). Clear, straight, high-contrast images give the best results. Your image is never uploaded.</p>
+</div>

@@ -8,7 +8,7 @@ import { randomBytes } from 'node:crypto';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
-const SITE_URL = 'https://toolnest.vercel.app';
+const SITE_URL = 'https://tools.gbadventure.vip';
 const SITE_NAME = 'ToolNest';
 
 const CATEGORIES = [
@@ -101,8 +101,11 @@ const toolCard = t => {
   const cat = catById[t.category];
   const icon = cat ? cat.icon : '🔧';
   const d = t.description.length > 92 ? t.description.slice(0, 92) + '…' : t.description;
-  return `<a class="tool-link" href="${toolUrl(t)}" data-search="${esc((t.title + ' ' + t.description + ' ' + (t.keywords || []).join(' ')).toLowerCase())}"><span class="t-ico">${icon}</span><span class="t-body"><b>${esc(t.title)}</b><small>${esc(d)}</small></span><span class="t-arrow">→</span></a>`;
+  return `<a class="tool-link" href="${toolUrl(t)}" data-cat="${t.category}" data-search="${esc((t.title + ' ' + t.description + ' ' + (t.keywords || []).join(' ')).toLowerCase())}"><span class="fav-btn" data-slug="${t.slug}" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">${icon}</span><span class="t-body"><b>${esc(t.title)}</b><small>${esc(d)}</small><span class="t-tag">${esc(cat ? cat.name : t.category)}</span></span><span class="t-arrow">→</span></a>`;
 };
+
+/* Curated Popular Tools (all slugs must exist) */
+const POPULAR = ['qr-code-generator', 'background-remover', 'image-compressor', 'pdf-merger', 'word-counter', 'currency-converter', 'youtube-thumbnail-downloader', 'password-generator', 'prayer-times', 'zakat-calculator', 'english-urdu-translator', 'whatsapp-sticker-maker'];
 
 /* ---------- tool pages ---------- */
 for (const t of tools) {
@@ -157,19 +160,27 @@ if (existsSync(urduFontsSrc)) {
 
 /* ---------- homepage ---------- */
 const toolsIndex = tools.map(t => ({ slug: t.slug, title: t.title, desc: t.description, cat: t.category, kw: t.keywords || [] }));
+const bySlug = Object.fromEntries(tools.map(t => [t.slug, t]));
 const catSections = CATEGORIES.map(c => {
   const ts = tools.filter(t => t.category === c.id);
   if (!ts.length) return '';
-  return `<section class="section" id="${c.id}">
-    <h2>${c.icon} ${esc(c.name)}</h2>
+  return `<section class="section cat-sec" id="${c.id}" data-cat-section="${c.id}">
+    <div class="sec-head"><h2>${c.icon} ${esc(c.name)}</h2><span class="sec-count">${ts.length} tools</span></div>
     <p class="sec-sub">${esc(c.blurb)}</p>
     <div class="tool-grid">${ts.map(toolCard).join('')}</div>
   </section>`;
 }).join('\n');
 const catCards = CATEGORIES.map(c => {
   const n = tools.filter(t => t.category === c.id).length;
-  return `<a class="cat-card" href="#${c.id}"><span class="cicon">${c.icon}</span><b>${esc(c.name)}</b><small>${n} tools</small></a>`;
+  return `<a class="cat-card" href="#${c.id}" data-chip-cat="${c.id}"><span class="cicon">${c.icon}</span><b>${esc(c.name)}</b><small>${n} tools</small></a>`;
 }).join('');
+const chipsHtml = [`<button type="button" class="fchip on" data-filter="all">All Tools</button>`,
+  `<button type="button" class="fchip" data-filter="favorites">★ Favorites</button>`,
+  `<button type="button" class="fchip" data-filter="recent">↻ Recently Used</button>`,
+  ...CATEGORIES.map(c => `<button type="button" class="fchip" data-filter="${c.id}">${c.icon} ${esc(c.name)}</button>`)].join('');
+const popularCards = POPULAR.map(s => bySlug[s]).filter(Boolean).map(toolCard).join('');
+const footCats1 = CATEGORIES.slice(0, 8).map(c => `<a href="#${c.id}" data-chip-cat="${c.id}">${esc(c.name)}</a>`).join('');
+const footCats2 = CATEGORIES.slice(8).map(c => `<a href="#${c.id}" data-chip-cat="${c.id}">${esc(c.name)}</a>`).join('');
 
 const homeHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -182,12 +193,12 @@ const homeHtml = `<!DOCTYPE html>
 <meta property="og:title" content="${SITE_NAME} — Free Online Tools">
 <meta property="og:description" content="${tools.length}+ free tools: compress images, merge PDFs, generate QR codes, convert currency and more.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#07070b">
+<meta name="theme-color" content="#060805">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23e01111'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
 </head>
 <body>
 <header class="site-header">
@@ -197,6 +208,7 @@ const homeHtml = `<!DOCTYPE html>
       <div class="menu-wrap">
         <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
         <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="#popular">Popular Tools</a>
           <a href="#categories">Categories</a>
           <a href="#all-tools">All Tools</a>
         </nav>
@@ -206,22 +218,18 @@ const homeHtml = `<!DOCTYPE html>
 </header>
 
 <section class="hero">
-  <span class="hero-orb o1"></span><span class="hero-orb o2"></span>
-  <div class="container hero-split">
-    <div class="hero-copy">
-      <span class="hero-badge"><span class="pulse"></span> ${tools.length}+ tools · 100% free · no sign-up</span>
-      <h1>Every tool you need, <span class="grad">free</span> — and they actually work</h1>
-      <p class="hero-lead">${tools.length}+ fast online tools: images, PDFs, video, finance, health, math, converters &amp; more. No sign-up, no watermarks.</p>
-      <div class="search-wrap">
-        <span class="sicon">🔍</span>
-        <input id="toolSearch" type="search" placeholder="Search tools… e.g. &quot;mortgage&quot;, &quot;qr code&quot;, &quot;color picker&quot;" autocomplete="off">
-      </div>
-      <p class="search-hint">Press <kbd>/</kbd> to search</p>
-      <div class="hero-stats"><span><b>${tools.length}</b> tools</span><span><b>${CATEGORIES.length}</b> categories</span><span><b>100%</b> free</span></div>
+  <div class="container">
+    <span class="hero-badge"><span class="pulse"></span> ${tools.length}+ tools · 100% free · no sign-up</span>
+    <h1>Every tool you need, <span class="grad">free</span> — and they actually work</h1>
+    <p>${tools.length}+ fast online tools: images, PDFs, video, finance, health, math, converters &amp; more. No sign-up, no watermarks, no fake tools.</p>
+    <div class="search-wrap">
+      <span class="sicon">🔍</span>
+      <input id="toolSearch" type="search" placeholder="Search tools… e.g. &quot;qr code&quot;, &quot;zakat&quot;, &quot;prayer times&quot;" autocomplete="off">
     </div>
-    <div class="hero-img">
-      <img src="/assets/img/ai-hero-robot.webp" alt="AI robot with red glow — illustration for ToolNest's smart free online tools" width="1280" height="1920" fetchpriority="high">
-    </div>
+    <p class="search-hint">Press <kbd>/</kbd> to search · tap ☆ on any tool to save it to Favorites</p>
+    <div class="trust"><span>Free forever</span><span>No sign-up</span><span>Files stay on your device</span><span>Works on any phone</span></div>
+    <div class="hero-stats"><span><b>${tools.length}</b> tools</span><span><b>${CATEGORIES.length}</b> categories</span><span><b>100%</b> free</span></div>
+    <div class="filter-chips" id="filterChips">${chipsHtml}</div>
   </div>
 </section>
 
@@ -229,28 +237,36 @@ const homeHtml = `<!DOCTYPE html>
 <div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
 
 <main class="container">
-  <section class="section" id="categories">
-    <h2>🗂️ Browse by category</h2>
-    <p class="sec-sub">Pick a category to explore its tools.</p>
-    <div class="cat-grid">${catCards}</div>
-  </section>
-
-  <section class="section smart-banner">
-    <img src="/assets/img/ai-tools-orb.webp" alt="Glowing red circuit orb — illustration for ToolNest's smart tool collection" loading="lazy" width="2352" height="1008">
-    <div class="sb-body">
-      <h2>Built smart, stays simple</h2>
-      <ul>
-        <li>Free forever — no trials, no paywalls, no watermarks</li>
-        <li>No sign-up — open any tool and start using it</li>
-        <li>Mobile-friendly — every tool works on your phone</li>
-      </ul>
-    </div>
-  </section>
-
   <div id="searchResults" class="section hidden">
     <h2>🔍 Search results</h2>
+    <p class="sec-sub" id="searchCount"></p>
     <div class="tool-grid" id="searchGrid"></div>
   </div>
+
+  <section class="section" id="popular">
+    <div class="sec-head"><h2>⭐ Popular Tools</h2><span class="sec-count">hand-picked</span></div>
+    <p class="sec-sub">The tools people open every day.</p>
+    <div class="tool-grid">${popularCards}</div>
+  </section>
+
+  <section class="section hidden" id="recentSec">
+    <div class="sec-head"><h2>↻ Recently Used</h2></div>
+    <p class="sec-sub">Your latest tools on this device.</p>
+    <div class="tool-grid" id="recentGrid"></div>
+  </section>
+
+  <section class="section hidden" id="favSec">
+    <div class="sec-head"><h2>★ Your Favorites</h2></div>
+    <p class="sec-sub">Starred by you — saved on this device, no account needed.</p>
+    <div class="tool-grid" id="favGrid"></div>
+    <p class="muted hidden" id="favEmpty">No favorites yet. Tap the ☆ star on any tool card to pin it here.</p>
+  </section>
+
+  <section class="section" id="categories">
+    <h2>🗂️ Browse by category</h2>
+    <p class="sec-sub">Pick a category to filter the tools below.</p>
+    <div class="cat-grid">${catCards}</div>
+  </section>
 
   <div id="all-tools">${catSections}</div>
 
@@ -283,18 +299,20 @@ const homeHtml = `<!DOCTYPE html>
         <a href="/tools/background-remover/">Background Remover</a>
         <a href="/tools/pdf-merger/">PDF Merger</a>
         <a href="/tools/word-counter/">Word Counter</a>
+        <a href="/tools/prayer-times/">Prayer Times</a>
       </div>
       <div>
         <h4>Categories</h4>
-        <a href="/#converters">Converters</a>
-        <a href="/#finance">Finance &amp; Money</a>
-        <a href="/#image">Image Tools</a>
-        <a href="/#developer">Developer Tools</a>
+        ${footCats1}
+      </div>
+      <div>
+        <h4>More categories</h4>
+        ${footCats2}
       </div>
       <div>
         <h4>Site</h4>
         <a href="/">Home</a>
-        <a href="/#all-tools">All Tools</a>
+        <a href="#all-tools">All Tools</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -302,28 +320,90 @@ const homeHtml = `<!DOCTYPE html>
   </div>
 </footer>
 
-<script src="/assets/site.js?v=5"></script>
+<script src="/assets/site.js?v=6"></script>
 <script>
 const TOOLS = ${JSON.stringify(toolsIndex).replace(/</g, '\\u003c')};
 const ICONS = ${JSON.stringify(Object.fromEntries(CATEGORIES.map(c => [c.id, c.icon])))};
+const CATNAMES = ${JSON.stringify(Object.fromEntries(CATEGORIES.map(c => [c.id, c.name])))};
 (function(){
   const input = document.getElementById('toolSearch');
   const box = document.getElementById('searchResults');
   const grid = document.getElementById('searchGrid');
+  const count = document.getElementById('searchCount');
   const all = document.getElementById('all-tools');
+  const popular = document.getElementById('popular');
+  const cats = document.getElementById('categories');
+  const recentSec = document.getElementById('recentSec');
+  const recentGrid = document.getElementById('recentGrid');
+  const favSec = document.getElementById('favSec');
+  const favGrid = document.getElementById('favGrid');
+  const favEmpty = document.getElementById('favEmpty');
+  const chips = Array.prototype.slice.call(document.querySelectorAll('#filterChips .fchip'));
+  const bySlug = {};
+  TOOLS.forEach(function(t){ bySlug[t.slug] = t; });
+  let filter = 'all';
   const escH = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   function card(t){
-    return '<a class="tool-link" href="/tools/'+t.slug+'/"><span class="t-ico">'+(ICONS[t.cat]||'🔧')+'</span><span class="t-body"><b>'+escH(t.title)+'</b><small>'+escH(String(t.desc).slice(0,92))+(String(t.desc).length>92?'…':'')+'</small></span><span class="t-arrow">→</span></a>';
+    const fav = window.TN && TN.isFav ? TN.isFav(t.slug) : false;
+    const d = t.desc.length > 92 ? t.desc.slice(0,92) + '…' : t.desc;
+    return '<a class="tool-link" href="/tools/'+t.slug+'/" data-cat="'+t.cat+'"><span class="fav-btn'+(fav?' faved':'')+'" data-slug="'+t.slug+'" role="button" aria-label="Toggle favorite">'+(fav?'★':'☆')+'</span><span class="t-ico">'+(ICONS[t.cat]||'🔧')+'</span><span class="t-body"><b>'+escH(t.title)+'</b><small>'+escH(d)+'</small><span class="t-tag">'+escH(CATNAMES[t.cat]||t.cat)+'</span></span><span class="t-arrow">→</span></a>';
   }
-  function doSearch(){
+  function renderRecent(){
+    const slugs = window.TN && TN.recent ? TN.recent() : [];
+    const ts = slugs.map(function(s){ return bySlug[s]; }).filter(Boolean);
+    recentGrid.innerHTML = ts.map(card).join('');
+    return ts.length > 0;
+  }
+  function renderFavs(){
+    const slugs = window.TN && TN.favs ? TN.favs() : [];
+    const ts = slugs.map(function(s){ return bySlug[s]; }).filter(Boolean);
+    favGrid.innerHTML = ts.map(card).join('');
+    favEmpty.classList.toggle('hidden', ts.length > 0);
+    return ts.length > 0;
+  }
+  function show(el, on){ el.classList.toggle('hidden', !on); }
+  function applyView(){
     const q = input.value.trim().toLowerCase();
-    if(q.length < 2){ box.classList.add('hidden'); all.classList.remove('hidden'); return; }
-    const hits = TOOLS.filter(t => (t.title+' '+t.desc+' '+(t.kw||[]).join(' ')).toLowerCase().includes(q)).slice(0, 60);
-    grid.innerHTML = hits.length ? hits.map(card).join('') : '<p class="muted">No tools found for "'+q.replace(/</g,'&lt;')+'". Try another keyword.</p>';
-    box.classList.remove('hidden'); all.classList.add('hidden');
+    const hasRecent = renderRecent();
+    const hasFavs = renderFavs();
+    if(q.length >= 2){
+      const hits = TOOLS.filter(t => (t.title+' '+t.desc+' '+(t.kw||[]).join(' ')).toLowerCase().includes(q)).slice(0, 60);
+      grid.innerHTML = hits.length ? hits.map(card).join('') : '<p class="muted">No tools found. Try another keyword.</p>';
+      count.textContent = hits.length + ' tool' + (hits.length === 1 ? '' : 's') + ' found';
+      show(box, true); show(popular, false); show(recentSec, false); show(favSec, false); show(cats, false); show(all, false);
+      return;
+    }
+    show(box, false);
+    if(filter === 'all'){
+      show(popular, true); show(recentSec, hasRecent); show(favSec, hasFavs); show(cats, true); show(all, true);
+      TN.qsa('.cat-sec').forEach(function(s){ s.classList.remove('hidden'); });
+    } else if(filter === 'favorites'){
+      show(popular, false); show(recentSec, false); show(favSec, true); show(cats, false); show(all, false);
+    } else if(filter === 'recent'){
+      show(popular, false); show(recentSec, true); show(favSec, false); show(cats, false); show(all, false);
+      if(!hasRecent) recentGrid.innerHTML = '<p class="muted">Nothing here yet — open any tool and it will appear in this row.</p>';
+    } else {
+      show(popular, false); show(recentSec, false); show(favSec, false); show(cats, true); show(all, true);
+      TN.qsa('.cat-sec').forEach(function(s){ s.classList.toggle('hidden', s.getAttribute('data-cat-section') !== filter); });
+    }
   }
-  input.addEventListener('input', doSearch);
-  /* "/" focuses search from anywhere on the page */
+  function setFilter(f){
+    filter = f;
+    chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-filter') === f); });
+    TN.qsa('.cat-card').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-chip-cat') === f); });
+    applyView();
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ setFilter(c.getAttribute('data-filter')); }); });
+  TN.qsa('[data-chip-cat]').forEach(function(c){
+    c.addEventListener('click', function(e){
+      e.preventDefault();
+      setFilter(c.getAttribute('data-chip-cat'));
+      const sec = document.getElementById('all-tools');
+      if(sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  input.addEventListener('input', applyView);
+  document.addEventListener('tn-favs-changed', applyView);
   document.addEventListener('keydown', function(e){
     if(e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -331,16 +411,19 @@ const ICONS = ${JSON.stringify(Object.fromEntries(CATEGORIES.map(c => [c.id, c.i
     e.preventDefault();
     input.focus();
   });
-  /* ?q= pre-fill (used by the navbar search on tool pages) */
   try{
     const q0 = new URLSearchParams(location.search).get('q');
-    if(q0){ input.value = q0; doSearch(); input.focus(); }
-  }catch(e){}
+    if(q0){ input.value = q0; }
+    const h = (location.hash || '').slice(1);
+    if(h && CATNAMES[h]) setFilter(h); else applyView();
+    if(q0) applyView();
+  }catch(e){ applyView(); }
 })();
 </script>
 </body>
 </html>`;
 writeFileSync(join(DIST, 'index.html'), homeHtml);
+writeFileSync(join(DIST, 'CNAME'), 'tools.gbadventure.vip\n');
 
 /* ---------- sitemap + robots ---------- */
 const urls = ['', ...tools.map(t => toolUrl(t))];

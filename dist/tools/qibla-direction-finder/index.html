@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qibla Direction Finder — Free Online | ToolNest</title>
+<meta name="description" content="Find the Qibla direction from anywhere in the world: one tap gives the exact bearing to the Kaaba in Makkah, the compass point, the distance, and a live phone compass where supported.">
+<meta name="keywords" content="qibla direction, qibla finder, qibla direction online, kaaba direction, qibla compass pakistan">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/qibla-direction-finder/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Qibla Direction Finder — Free Online | ToolNest">
+<meta property="og:description" content="Find the Qibla direction from anywhere in the world: one tap gives the exact bearing to the Kaaba in Makkah, the compass point, the distance, and a live phone compass where supported.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Qibla Direction Finder","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/qibla-direction-finder/","description":"Find the Qibla direction from anywhere in the world: one tap gives the exact bearing to the Kaaba in Makkah, the compass point, the distance, and a live phone compass where supported."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the Qibla direction calculated?","acceptedAnswer":{"@type":"Answer","text":"With the great-circle (shortest path) bearing from your GPS coordinates to the Kaaba (21.4225° N, 39.8262° E) — the standard method used worldwide."}},{"@type":"Question","name":"Why does the live compass need permission?","acceptedAnswer":{"@type":"Answer","text":"Phones gate the compass sensor behind a permission on some systems. The bearing calculation itself only needs your location."}},{"@type":"Question","name":"Is my location stored?","acceptedAnswer":{"@type":"Answer","text":"No. Your coordinates are used once, on your device, and never sent anywhere."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#fun">Fun &amp; Lifestyle</a> &rsaquo; Qibla Direction Finder</nav>
+  <div class="tool-hero">
+    <h1>Qibla Direction Finder</h1>
+    <p>Find the Qibla direction from anywhere in the world: one tap gives the exact bearing to the Kaaba in Makkah, the compass point, the distance, and a live phone compass where supported.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <p class="muted">Find the exact direction of the Kaaba in Makkah from wherever you are standing.</p>
+  <div style="display:flex;justify-content:center;margin:16px 0">
+    <div id="qibla-direction-finder-compass" style="position:relative;width:230px;height:230px;border-radius:50%;border:2px solid rgba(0,230,118,.35);background:rgba(255,255,255,.03)">
+      <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);font-weight:800;color:#fff">N</span>
+      <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#8fa89b">S</span>
+      <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#8fa89b">W</span>
+      <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#8fa89b">E</span>
+      <div id="qibla-direction-finder-arrow" style="position:absolute;left:50%;top:50%;font-size:64px;line-height:1;color:#00e676;transform:translate(-50%,-58%) rotate(0deg);transform-origin:50% 62%">➤</div>
+      <span style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-size:20px">🕋</span>
+    </div>
+  </div>
+  <div class="error" id="qibla-direction-finder-error"></div>
+  <div class="btn-row" style="justify-content:center">
+    <button class="btn btn-primary" id="qibla-direction-finder-go" type="button">📍 Find Qibla from my location</button>
+    <button class="btn btn-outline hidden" id="qibla-direction-finder-live" type="button">🧭 Start live compass</button>
+  </div>
+  <div class="stat-cards">
+    <div class="stat-card"><div class="v" id="qibla-direction-finder-bearing">—</div><div class="l">Qibla bearing</div></div>
+    <div class="stat-card"><div class="v" id="qibla-direction-finder-point">—</div><div class="l">Compass direction</div></div>
+    <div class="stat-card"><div class="v" id="qibla-direction-finder-dist">—</div><div class="l">Distance to Makkah</div></div>
+  </div>
+  <p class="note">The arrow shows the Qibla bearing clockwise from true north. With the live compass on, hold your phone flat and turn until the green arrow points straight up. Bearing is computed with the great-circle formula — the same method used by official prayer apps.</p>
+</div>
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Tap &quot;Find Qibla from my location&quot; and allow location access.</li><li>Read your Qibla bearing in degrees and the compass direction.</li><li>Optionally start the live compass and turn until the green arrow points up.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>How is the Qibla direction calculated?</summary><p>With the great-circle (shortest path) bearing from your GPS coordinates to the Kaaba (21.4225° N, 39.8262° E) — the standard method used worldwide.</p></details><details><summary>Why does the live compass need permission?</summary><p>Phones gate the compass sensor behind a permission on some systems. The bearing calculation itself only needs your location.</p></details><details><summary>Is my location stored?</summary><p>No. Your coordinates are used once, on your device, and never sent anywhere.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/100-day-challenge-tracker/" data-cat="fun" data-search="100-day challenge tracker track a 100-day challenge with a checkable 100-cell grid, streaks and stats. 100 day challenge habit tracker 100 days challenge tracker streak tracker"><span class="fav-btn" data-slug="100-day-challenge-tracker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>100-Day Challenge Tracker</b><small>Track a 100-day challenge with a checkable 100-cell grid, streaks and stats.</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/24-game/" data-cat="fun" data-search="24 game the 24 game — combine four numbers with + − × ÷ to make 24. built-in solver guarantees every deal and gives hints. 24 game make 24 game 24 puzzle solver math puzzle game"><span class="fav-btn" data-slug="24-game" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>24 Game</b><small>The 24 Game — combine four numbers with + − × ÷ to make 24. Built-in solver guarantees every…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/aim-trainer-game/" data-cat="fun" data-search="aim trainer game test and train your aim — targets pop up at random spots for 30 seconds. hits, misses and accuracy are tracked live. aim trainer aim test reaction test click speed test fps aim trainer"><span class="fav-btn" data-slug="aim-trainer-game" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Aim Trainer Game</b><small>Test and train your aim — targets pop up at random spots for 30 seconds. Hits, misses and ac…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/asteroid-shooter/" data-cat="fun" data-search="asteroid shooter asteroid shooter — rotate, thrust and blast splitting asteroids on canvas. 3 lives, rising levels. asteroid shooter game asteroids game online space shooter canvas"><span class="fav-btn" data-slug="asteroid-shooter" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Asteroid Shooter</b><small>Asteroid Shooter — rotate, thrust and blast splitting asteroids on canvas. 3 lives, rising l…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/attendance-tracker/" data-cat="fun" data-search="attendance tracker track class attendance: roster with present/absent marks per date and % summaries. attendance tracker class attendance student attendance roll call app"><span class="fav-btn" data-slug="attendance-tracker" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Attendance Tracker</b><small>Track class attendance: roster with present/absent marks per date and % summaries.</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/baby-name-generator/" data-cat="fun" data-search="baby name generator discover baby names by gender and origin — pakistani, arabic, western, indian or turkish — with meanings, random picks and tap-to-copy. baby name generator baby names with meanings muslim baby names boy girl names"><span class="fav-btn" data-slug="baby-name-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">🎲</span><span class="t-body"><b>Baby Name Generator</b><small>Discover baby names by gender and origin — Pakistani, Arabic, Western, Indian or Turkish — w…</small><span class="t-tag">Fun &amp; Lifestyle</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var SLUG = 'qibla-direction-finder';
+  var ERR = SLUG + '-error';
+  var KAABA_LAT = 21.4225, KAABA_LNG = 39.8262;
+  var bearing = null, liveOn = false;
+  function rad(d) { return d * Math.PI / 180; }
+  function deg(r) { return r * 180 / Math.PI; }
+  function compute(lat, lng) {
+    var f1 = rad(lat), f2 = rad(KAABA_LAT), dl = rad(KAABA_LNG - lng);
+    var y = Math.sin(dl);
+    var x = Math.cos(f1) * Math.tan(f2) - Math.sin(f1) * Math.cos(dl);
+    var b = (deg(Math.atan2(y, x)) + 360) % 360;
+    var dLat = rad(KAABA_LAT - lat), dLng = rad(KAABA_LNG - lng);
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(rad(lat)) * Math.cos(rad(KAABA_LAT)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    var dist = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return { bearing: b, dist: dist };
+  }
+  var POINTS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  function showArrow(angle) {
+    var a = TN.el(SLUG + '-arrow');
+    if (a) a.style.transform = 'translate(-50%,-58%) rotate(' + (angle - 90) + 'deg)';
+  }
+  function onOrient(e) {
+    if (bearing == null) return;
+    var heading = null;
+    if (typeof e.webkitCompassHeading === 'number') heading = e.webkitCompassHeading;
+    else if (e.absolute && typeof e.alpha === 'number') heading = 360 - e.alpha;
+    else if (typeof e.alpha === 'number') heading = 360 - e.alpha;
+    if (heading == null) return;
+    showArrow(bearing - heading);
+  }
+  TN.on(SLUG + '-go', 'click', function () {
+    TN.clearErr(ERR);
+    if (!navigator.geolocation) { TN.setErr(ERR, 'Your browser does not support location.'); return; }
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var r = compute(p.coords.latitude, p.coords.longitude);
+      bearing = r.bearing;
+      TN.el(SLUG + '-bearing').textContent = r.bearing.toFixed(1) + '°';
+      TN.el(SLUG + '-point').textContent = POINTS[Math.round(r.bearing / 22.5) % 16];
+      TN.el(SLUG + '-dist').textContent = Math.round(r.dist).toLocaleString('en-US') + ' km';
+      showArrow(r.bearing);
+      var live = TN.el(SLUG + '-live');
+      if (live && typeof DeviceOrientationEvent !== 'undefined') TN.show(live);
+    }, function () {
+      TN.setErr(ERR, 'Location permission was denied, so the Qibla direction cannot be calculated.');
+    });
+  });
+  TN.on(SLUG + '-live', 'click', function () {
+    var btn = TN.el(SLUG + '-live');
+    function start() {
+      if (liveOn) {
+        window.removeEventListener('deviceorientation', onOrient);
+        liveOn = false;
+        if (btn) btn.textContent = '🧭 Start live compass';
+      } else {
+        window.addEventListener('deviceorientation', onOrient);
+        liveOn = true;
+        if (btn) btn.textContent = '🧭 Stop live compass';
+      }
+    }
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function (res) {
+        if (res === 'granted') start();
+        else TN.setErr(ERR, 'Compass permission was denied.');
+      }).catch(function () { TN.setErr(ERR, 'Compass is not available on this device.'); });
+    } else start();
+  });
+})();
+</script>
+</body>
+</html>

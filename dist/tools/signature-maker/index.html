@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signature Maker — Free Online | ToolNest</title>
+<meta name="description" content="Create a handwritten signature and download it as a transparent PNG. Draw with your mouse or finger, or type your name in elegant script styles — ready to paste onto documents and forms.">
+<meta name="keywords" content="signature maker, create signature online, e signature maker free, handwritten signature png, digital signature maker">
+<link rel="canonical" href="https://tools.gbadventure.vip/tools/signature-maker/">
+<meta name="theme-color" content="#060805">
+<meta property="og:title" content="Signature Maker — Free Online | ToolNest">
+<meta property="og:description" content="Create a handwritten signature and download it as a transparent PNG. Draw with your mouse or finger, or type your name in elegant script styles — ready to paste onto documents and forms.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2300e676'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23060805' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Signature Maker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"url":"https://tools.gbadventure.vip/tools/signature-maker/","description":"Create a handwritten signature and download it as a transparent PNG. Draw with your mouse or finger, or type your name in elegant script styles — ready to paste onto documents and forms."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this legally binding like an e-sign service?","acceptedAnswer":{"@type":"Answer","text":"This makes a signature image you can place on documents. Formal legally-binding e-signature with audit trails needs a dedicated signing service."}},{"@type":"Question","name":"Why is the background transparent?","acceptedAnswer":{"@type":"Answer","text":"So the signature sits naturally on any document, exactly like ink on paper."}},{"@type":"Question","name":"Is my signature uploaded?","acceptedAnswer":{"@type":"Answer","text":"No, it is created and downloaded entirely on your device."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><span class="logo-mark">T</span> ToolNest</a>
+    <div class="header-right">
+      <form class="nav-search" action="/" method="get" role="search">
+        <span class="ns-icon">🔍</span>
+        <input type="search" name="q" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
+      </form>
+      <div class="menu-wrap">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="menu-panel" id="menuPanel" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#all-tools">All Tools</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ADSTERRA-HEADER: paste your Adsterra banner ad code inside the div below -->
+<div class="container"><div class="ad-slot ad-leaderboard" data-ad="header"></div></div>
+
+<main class="container">
+  <nav class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#generators">Generators</a> &rsaquo; Signature Maker</nav>
+  <div class="tool-hero">
+    <h1>Signature Maker</h1>
+    <p>Create a handwritten signature and download it as a transparent PNG. Draw with your mouse or finger, or type your name in elegant script styles — ready to paste onto documents and forms.</p>
+    <button class="fav-toggle" type="button">☆ Add to favorites</button>
+  </div>
+
+  <div class="tool-card">
+  <div class="tabs">
+    <button class="tab-btn active" id="signature-maker-tab-draw" type="button">✍️ Draw signature</button>
+    <button class="tab-btn" id="signature-maker-tab-type" type="button">⌨️ Type signature</button>
+  </div>
+  <div id="signature-maker-drawpane">
+    <canvas class="preview" id="signature-maker-pad" width="720" height="260" style="background:#fff;touch-action:none;cursor:crosshair"></canvas>
+    <div class="grid2">
+      <div class="field"><label for="signature-maker-color">Pen colour</label>
+        <select class="select" id="signature-maker-color"><option value="#1a1a8e">Blue ink</option><option value="#111111">Black ink</option><option value="#8e1a1a">Red ink</option></select></div>
+      <div class="field"><label for="signature-maker-width">Pen width</label>
+        <input type="range" id="signature-maker-width" min="1" max="8" step="0.5" value="2.5"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline btn-sm" id="signature-maker-undo" type="button">Undo stroke</button>
+      <button class="btn btn-outline btn-sm" id="signature-maker-clear" type="button">Clear</button>
+    </div>
+  </div>
+  <div id="signature-maker-typepane" class="hidden">
+    <div class="grid2">
+      <div class="field"><label for="signature-maker-name">Your name</label><input type="text" class="input" id="signature-maker-name" placeholder="e.g. Muhammad Ali"></div>
+      <div class="field"><label for="signature-maker-font">Style</label>
+        <select class="select" id="signature-maker-font">
+          <option value="'Segoe Script','Brush Script MT',cursive">Classic script</option>
+          <option value="'Lucida Handwriting','Apple Chancery',cursive">Elegant hand</option>
+          <option value="'Brush Script MT',cursive">Brush style</option>
+          <option value="'Comic Sans MS','Comic Sans',cursive">Casual</option>
+        </select></div>
+    </div>
+    <div class="field"><label for="signature-maker-tsize">Size</label><input type="range" id="signature-maker-tsize" min="30" max="110" value="64"></div>
+    <canvas class="preview" id="signature-maker-tcanvas" width="720" height="260"></canvas>
+  </div>
+  <div class="error" id="signature-maker-error"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="signature-maker-dl" type="button">Download signature (transparent PNG)</button>
+  </div>
+  <p class="note">The PNG has a transparent background, trimmed tight to the ink — paste it onto PDFs, Word documents and forms. Your signature never leaves your device.</p>
+</div>
+
+  <!-- ADSTERRA-INCONTENT: paste your Adsterra native/in-content ad code inside the div below -->
+  <div class="ad-slot" data-ad="incontent"></div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📖 How to use</h2>
+      <ol><li>Draw your signature on the white pad, or switch to &quot;Type signature&quot; and pick a script style.</li><li>Adjust pen colour and width until it looks like your real ink signature.</li><li>Download the transparent PNG, trimmed tight to the ink.</li></ol>
+    </div>
+    <div class="info-card">
+      <h2>❓ Frequently asked questions</h2>
+      <div class="faq"><details><summary>Is this legally binding like an e-sign service?</summary><p>This makes a signature image you can place on documents. Formal legally-binding e-signature with audit trails needs a dedicated signing service.</p></details><details><summary>Why is the background transparent?</summary><p>So the signature sits naturally on any document, exactly like ink on paper.</p></details><details><summary>Is my signature uploaded?</summary><p>No, it is created and downloaded entirely on your device.</p></details></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>🔗 Related tools</h2>
+    <div class="tool-grid"><a class="tool-link" href="/tools/affirmation-generator/" data-cat="generators" data-search="affirmation generator daily affirmations for confidence, calm, and motivation — pick a focus and get 10 positive statements to copy or repeat. affirmation generator daily affirmations positive affirmations confidence affirmations motivation quotes"><span class="fav-btn" data-slug="affirmation-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⚙️</span><span class="t-body"><b>Affirmation Generator</b><small>Daily affirmations for confidence, calm, and motivation — pick a focus and get 10 positive s…</small><span class="t-tag">Generators</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/album-name-generator/" data-cat="generators" data-search="album name generator generate album titles by genre — rock, pop, hip-hop, electronic, jazz, country, and metal. album name generator band album titles music album names record title ideas album title generator"><span class="fav-btn" data-slug="album-name-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⚙️</span><span class="t-body"><b>Album Name Generator</b><small>Generate album titles by genre — rock, pop, hip-hop, electronic, jazz, country, and metal.</small><span class="t-tag">Generators</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/app-name-generator/" data-cat="generators" data-search="app name generator invent brandable app names — syllable blending, prefix/suffix fusion, and compound styles like &#39;snaply&#39; or &#39;taskforge&#39;. app name generator startup name brandable names app naming business name ideas"><span class="fav-btn" data-slug="app-name-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⚙️</span><span class="t-body"><b>App Name Generator</b><small>Invent brandable app names — syllable blending, prefix/suffix fusion, and compound styles li…</small><span class="t-tag">Generators</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/author-pen-name-generator/" data-cat="generators" data-search="author pen name generator generate author pen names with the right vibe for your genre — literary, thriller, romance, fantasy, sci-fi, or children&#39;s. pen name generator author name pseudonym generator writer name nom de plume"><span class="fav-btn" data-slug="author-pen-name-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⚙️</span><span class="t-body"><b>Author Pen Name Generator</b><small>Generate author pen names with the right vibe for your genre — literary, thriller, romance, …</small><span class="t-tag">Generators</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/avatar-generator/" data-cat="generators" data-search="avatar generator generate procedural seeded svg avatars — same seed always gives the same face. shuffle, or download as svg/png. avatar generator profile picture generator svg avatar random avatar seeded avatar"><span class="fav-btn" data-slug="avatar-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⚙️</span><span class="t-body"><b>Avatar Generator</b><small>Generate procedural seeded SVG avatars — same seed always gives the same face. Shuffle, or d…</small><span class="t-tag">Generators</span></span><span class="t-arrow">→</span></a><a class="tool-link" href="/tools/band-name-generator/" data-cat="generators" data-search="band name generator generate original band names by genre — rock, metal, pop, hip-hop, electronic, jazz, punk or indie — with one click and copy. band name generator rock band names metal band names cool band names music group name ideas"><span class="fav-btn" data-slug="band-name-generator" role="button" aria-label="Add to favorites" title="Add to favorites">☆</span><span class="t-ico">⚙️</span><span class="t-body"><b>Band Name Generator</b><small>Generate original band names by genre — rock, metal, pop, hip-hop, electronic, jazz, punk or…</small><span class="t-tag">Generators</span></span><span class="t-arrow">→</span></a></div>
+  </section>
+</main>
+
+<!-- ADSTERRA-FOOTER: paste your Adsterra footer/banner ad code inside the div below -->
+<div class="container"><div class="ad-slot" data-ad="footer"></div></div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <span class="brandline"><span class="logo-mark">T</span> ToolNest</span>
+        <p>Free online tools that actually work. No sign-up, no watermarks — and your files never leave your device for client-side tools.</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        <a href="/tools/qr-code-generator/">QR Code Generator</a>
+        <a href="/tools/background-remover/">Background Remover</a>
+        <a href="/tools/pdf-merger/">PDF Merger</a>
+        <a href="/tools/word-counter/">Word Counter</a>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <a href="/#image">Image Tools</a>
+        <a href="/#pdf">PDF &amp; Documents</a>
+        <a href="/#calculators">Calculators</a>
+        <a href="/#developer">Developer Tools</a>
+        <a href="/#video-audio">Video &amp; Audio</a>
+        <a href="/#text">Text &amp; Writing</a>
+      </div>
+      <div>
+        <h4>More categories</h4>
+        <a href="/#generators">Generators</a>
+        <a href="/#social">Social Media</a>
+        <a href="/#finance">Finance &amp; Money</a>
+        <a href="/#health">Health &amp; Fitness</a>
+        <a href="/#converters">Converters</a>
+        <a href="/#fun">Fun &amp; Lifestyle</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/">Home</a>
+        <a href="/#all-tools">All Tools</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="f-bottom">© 2026 ToolNest · Free tools for everyone · Made with care</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=6"></script>
+
+<script>
+(function () {
+  'use strict';
+  var SLUG = 'signature-maker';
+  var ERR = SLUG + '-error';
+  var mode = 'draw';
+  var pad = TN.el(SLUG + '-pad');
+  var pctx = pad ? pad.getContext('2d') : null;
+  var drawing = false, last = null, snapshots = [];
+  function snapshot() {
+    if (!pad) return;
+    snapshots.push(pad.toDataURL());
+    if (snapshots.length > 25) snapshots.shift();
+  }
+  function pos(e) {
+    var r = pad.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (pad.width / r.width), y: (e.clientY - r.top) * (pad.height / r.height) };
+  }
+  if (pad && pctx) {
+    pad.addEventListener('pointerdown', function (e) {
+      snapshot();
+      drawing = true; last = pos(e);
+      pad.setPointerCapture(e.pointerId);
+      pctx.beginPath(); pctx.moveTo(last.x, last.y);
+    });
+    pad.addEventListener('pointermove', function (e) {
+      if (!drawing) return;
+      var p = pos(e);
+      var col = TN.el(SLUG + '-color'), w = TN.el(SLUG + '-width');
+      pctx.strokeStyle = col ? col.value : '#1a1a8e';
+      pctx.lineWidth = w ? parseFloat(w.value) : 2.5;
+      pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+      pctx.quadraticCurveTo(last.x, last.y, (last.x + p.x) / 2, (last.y + p.y) / 2);
+      pctx.stroke();
+      last = p;
+    });
+    var stop = function () { drawing = false; };
+    pad.addEventListener('pointerup', stop);
+    pad.addEventListener('pointercancel', stop);
+  }
+  TN.on(SLUG + '-clear', 'click', function () {
+    if (pctx && pad) { snapshot(); pctx.clearRect(0, 0, pad.width, pad.height); }
+  });
+  TN.on(SLUG + '-undo', 'click', function () {
+    if (!snapshots.length || !pctx || !pad) return;
+    var url = snapshots.pop();
+    TN.loadImage(url).then(function (im) {
+      pctx.clearRect(0, 0, pad.width, pad.height);
+      pctx.drawImage(im, 0, 0);
+    });
+  });
+  function drawTyped() {
+    var c = TN.el(SLUG + '-tcanvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    var name = (TN.el(SLUG + '-name') || {}).value || '';
+    var font = (TN.el(SLUG + '-font') || {}).value || 'cursive';
+    var size = parseInt((TN.el(SLUG + '-tsize') || {}).value || '64', 10);
+    var col = TN.el(SLUG + '-color');
+    ctx.fillStyle = col ? col.value : '#1a1a8e';
+    ctx.font = size + 'px ' + font;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(name, c.width / 2, c.height / 2);
+  }
+  ['name', 'font', 'tsize', 'color'].forEach(function (k) {
+    TN.on(SLUG + '-' + k, 'input', drawTyped);
+    TN.on(SLUG + '-' + k, 'change', drawTyped);
+  });
+  function setMode(m) {
+    mode = m;
+    TN.el(SLUG + '-drawpane').classList.toggle('hidden', m !== 'draw');
+    TN.el(SLUG + '-typepane').classList.toggle('hidden', m !== 'type');
+    TN.el(SLUG + '-tab-draw').classList.toggle('active', m === 'draw');
+    TN.el(SLUG + '-tab-type').classList.toggle('active', m === 'type');
+    if (m === 'type') drawTyped();
+  }
+  TN.on(SLUG + '-tab-draw', 'click', function () { setMode('draw'); });
+  TN.on(SLUG + '-tab-type', 'click', function () { setMode('type'); });
+  function trim(srcCanvas) {
+    var w = srcCanvas.width, h = srcCanvas.height;
+    var ctx = srcCanvas.getContext('2d');
+    var data;
+    try { data = ctx.getImageData(0, 0, w, h).data; } catch (e) { return srcCanvas; }
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] > 8) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < 0) return null;
+    var padPx = 10;
+    minX = Math.max(0, minX - padPx); minY = Math.max(0, minY - padPx);
+    maxX = Math.min(w - 1, maxX + padPx); maxY = Math.min(h - 1, maxY + padPx);
+    var out = document.createElement('canvas');
+    out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+    out.getContext('2d').drawImage(srcCanvas, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+    return out;
+  }
+  TN.on(SLUG + '-dl', 'click', function () {
+    TN.clearErr(ERR);
+    var src = mode === 'draw' ? pad : TN.el(SLUG + '-tcanvas');
+    if (!src) return;
+    var out = trim(src);
+    if (!out) { TN.setErr(ERR, mode === 'draw' ? 'Draw your signature first.' : 'Type your name first.'); return; }
+    out.toBlob(function (b) { if (b) TN.download(b, 'signature.png'); }, 'image/png');
+  });
+  drawTyped();
+})();
+</script>
+</body>
+</html>
